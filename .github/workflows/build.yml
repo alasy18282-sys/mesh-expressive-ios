@@ -2,8 +2,14 @@ name: Build iOS (MeshExpressive)
 
 on:
   push:
-    branches: [main]
+    tags:
+      - "v*"
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Версия релиза"
+        required: false
+        default: "2.9.7"
 
 jobs:
   build:
@@ -29,9 +35,37 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-xcode-
 
-      - name: Сборка проекта (debug)
+      - name: Сборка для симулятора (без подписи)
         run: |
-          xcodebuild             -project MeshExpressive.xcodeproj             -scheme MeshExpressive             -configuration Debug             -sdk iphoneos             -destination 'generic/platform=iOS'             build
+          xcodebuild             -project MeshExpressive.xcodeproj             -scheme MeshExpressive             -configuration Debug             -sdk iphonesimulator             -destination 'generic/platform=iOS Simulator'             -derivedDataPath build/DerivedData             build
 
-      - name: Статус сборки
-        run: echo "Сборка MeshExpressive завершена"
+      - name: Архивация .app
+        run: |
+          APP_PATH=$(find build/DerivedData -name "MeshExpressive.app" -type d | head -1)
+          echo "APP_PATH=$APP_PATH" >> $GITHUB_ENV
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" build/MeshExpressive.app.zip
+
+      - name: Загрузка артефакта
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeshExpressive-iOS-app
+          path: build/MeshExpressive.app.zip
+          retention-days: 7
+
+      - name: Создание GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RELEASE_TAG=${{ github.ref_name }}
+          if [ -z "$RELEASE_TAG" ]; then
+            RELEASE_TAG=${{ github.event.inputs.version || '2.9.7' }}
+          fi
+          RELEASE_NAME="MeshExpressive iOS ${RELEASE_TAG}"
+          gh release create "$RELEASE_TAG"             --title "$RELEASE_NAME"             --notes "Сборка iOS клиента Дневник МЭШ (mesh_expressive 2.9.7 порт).
+Bundle ID: ru.mesh.expressive.ios (не конфликтует с оригинальным МЭШ).
+Проверка обновлений отключена.
+Собрано на GitHub Actions macOS runner."             build/MeshExpressive.app.zip || true
+
+      - name: Статус
+        run: echo "Готово: MeshExpressive iOS собран. Артефакт: MeshExpressive.app.zip"
