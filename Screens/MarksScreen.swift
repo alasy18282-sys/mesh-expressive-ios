@@ -2,136 +2,300 @@
 //  MarksScreen.swift
 //  MeshExpressive
 //
-//  Экран оценок по предметам.
-//  Аналог MarksScreen.kt с Android.
+//  Оценки — порт MarksScreen.kt.
 //
 
 import SwiftUI
 
 struct MarksScreen: View {
     @EnvironmentObject var theme: AppTheme
-    @StateObject private var api = MeshApiService.shared
 
-    @State private var subjectMarks: [SubjectMarks] = []
-    @State private var isLoading = true
+    @State private var mode = 0
+    @State private var expanded: Set<String> = ["alg"]
+
+    private let modes = ["По предметам", "По датам"]
 
     var body: some View {
-        NavigationView {
-            ZStack {
-                theme.surface.ignoresSafeArea()
+        ZStack(alignment: .top) {
+            theme.surface.ignoresSafeArea()
 
-                if isLoading {
-                    ProgressView("Загрузка оценок...")
-                } else {
-                    List {
-                        ForEach(subjectMarks) { subject in
-                            Section {
-                                ForEach(subject.marks) { mark in
-                                    MarkRow(mark: mark, theme: theme)
-                                }
-                            } header: {
-                                HStack {
-                                    Text(subject.subjectName)
-                                        .font(.system(size: 17, weight: .semibold))
-                                        .foregroundColor(theme.onSurface)
-                                    Spacer()
-                                    Text(String(format: "Ср. балл: %.2f", subject.average))
-                                        .font(.system(size: 14, weight: .medium))
-                                        .foregroundColor(theme.primary)
-                                }
-                                .textCase(nil)
-                            }
+            VStack(spacing: 0) {
+                header
+
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 16) {
+                        gpaSummary
+                        modeRow
+
+                        if mode == 0 {
+                            subjectList
+                        } else {
+                            dateList
                         }
+
+                        Spacer(minLength: 24)
                     }
-                    .listStyle(InsetGroupedListStyle())
-                    .refreshable {
-                        await loadMarks()
+                    .padding(.top, 8)
+                }
+            }
+        }
+    }
+
+    // MARK: - Шапка
+
+    private var header: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Оценки")
+                    .font(.mesh(28, .bold, rounded: true))
+                    .foregroundColor(theme.onSurface)
+                Text("2-я четверть · итоги на 10 декабря")
+                    .font(.mesh(13))
+                    .foregroundColor(theme.onSurfaceVariant)
+            }
+            Spacer()
+            ZStack {
+                Circle()
+                    .fill(theme.goldContainer)
+                    .frame(width: 44, height: 44)
+                Image(systemName: "star.fill")
+                    .font(.mesh(17, .semibold))
+                    .foregroundColor(theme.gold)
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 10)
+    }
+
+    // MARK: - Сводка
+
+    private var gpaSummary: some View {
+        MeshCard(padding: 16) {
+            HStack(spacing: 16) {
+                VStack(spacing: 2) {
+                    Text(String(format: "%.2f", DemoData.gpa).replacingOccurrences(of: ".", with: ","))
+                        .font(.mesh(38, .bold, rounded: true))
+                        .foregroundColor(theme.primary)
+                    Text("средний балл")
+                        .font(.mesh(11, .medium))
+                        .foregroundColor(theme.onSurfaceVariant)
+                }
+                .frame(width: 100)
+
+                VStack(spacing: 10) {
+                    ForEach([5, 4, 3, 2], id: \.self) { value in
+                        let count = countMarks(value)
+                        HStack(spacing: 8) {
+                            Text("\(value)")
+                                .font(.mesh(12, .bold))
+                                .foregroundColor(theme.scoreColor(value))
+                                .frame(width: 12)
+                            GeometryReader { geo in
+                                ZStack(alignment: .leading) {
+                                    Capsule().fill(theme.surfaceContainerHighest)
+                                    Capsule()
+                                        .fill(theme.scoreColor(value))
+                                        .frame(width: max(3, geo.size.width * CGFloat(Double(count) / Double(max(totalMarks, 1)))))
+                                }
+                            }
+                            .frame(height: 6)
+                            Text("\(count)")
+                                .font(.mesh(11, .medium))
+                                .foregroundColor(theme.onSurfaceVariant)
+                                .frame(width: 22, alignment: .trailing)
+                        }
                     }
                 }
             }
-            .navigationTitle("Оценки")
-            .navigationBarTitleDisplayMode(.inline)
-            .task {
-                await loadMarks()
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private var modeRow: some View {
+        HStack(spacing: 8) {
+            ForEach(0..<modes.count, id: \.self) { index in
+                MeshChip(title: modes[index], selected: mode == index) {
+                    withAnimation(.easeInOut(duration: 0.2)) { mode = index }
+                }
+            }
+            Spacer()
+        }
+        .padding(.horizontal, 20)
+    }
+
+    // MARK: - По предметам
+
+    private var subjectList: some View {
+        VStack(spacing: 10) {
+            ForEach(DemoData.subjects) { subject in
+                subjectCard(subject)
+            }
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private func subjectCard(_ subject: Subject) -> some View {
+        let isOpen = expanded.contains(subject.id)
+        return MeshCard(padding: 14) {
+            VStack(spacing: 12) {
+                Button(action: {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        if isOpen { expanded.remove(subject.id) } else { expanded.insert(subject.id) }
+                    }
+                }) {
+                    HStack(spacing: 12) {
+                        IconTile(icon: subject.icon, tint: DemoData.tint(subject.tintIndex, theme), size: 42)
+
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(subject.name)
+                                .font(.mesh(15, .semibold))
+                                .foregroundColor(theme.onSurface)
+                                .lineLimit(1)
+                            Text(subject.teacher)
+                                .font(.mesh(11))
+                                .foregroundColor(theme.onSurfaceVariant)
+                                .lineLimit(1)
+                        }
+
+                        Spacer(minLength: 4)
+
+                        Text(subject.averageText)
+                            .font(.mesh(18, .bold, rounded: true))
+                            .foregroundColor(theme.scoreColor(Int(subject.average.rounded())))
+
+                        Image(systemName: isOpen ? "chevron.up" : "chevron.down")
+                            .font(.mesh(11, .semibold))
+                            .foregroundColor(theme.outline)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+
+                if isOpen {
+                    DividerLine()
+                    HStack(spacing: 8) {
+                        ForEach(Array(subject.marks.enumerated()), id: \.offset) { _, mark in
+                            ScoreBadge(value: mark, size: 34)
+                        }
+                        Spacer()
+                        NavigationLink(destination: SubjectDetailScreen(subject: subject).navigationBarHidden(true)) {
+                            Text("Детали")
+                                .font(.mesh(12, .semibold))
+                                .foregroundColor(theme.primary)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
             }
         }
     }
 
-    private func loadMarks() async {
-        isLoading = true
-        do {
-            subjectMarks = try await api.fetchMarks()
-        } catch {
-            // Ошибка загрузки
+    // MARK: - По датам
+
+    private var dateList: some View {
+        VStack(spacing: 10) {
+            ForEach(DemoData.recentMarks) { mark in
+                MeshCard(padding: 14) {
+                    HStack(spacing: 12) {
+                        ScoreBadge(value: mark.value, size: 42)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(mark.subject)
+                                .font(.mesh(15, .semibold))
+                                .foregroundColor(theme.onSurface)
+                            Text("\(mark.comment) · вес \(mark.weight)")
+                                .font(.mesh(11))
+                                .foregroundColor(theme.onSurfaceVariant)
+                        }
+                        Spacer()
+                        Text(mark.date)
+                            .font(.mesh(11, .medium))
+                            .foregroundColor(theme.onSurfaceVariant)
+                    }
+                }
+            }
         }
-        isLoading = false
+        .padding(.horizontal, 16)
+    }
+
+    // MARK: - Подсчёты
+
+    private func countMarks(_ value: Int) -> Int {
+        DemoData.subjects.reduce(0) { partial, subject in
+            partial + subject.marks.filter { $0 == value }.count
+        }
+    }
+
+    private var totalMarks: Int {
+        DemoData.subjects.reduce(0) { $0 + $1.marks.count }
     }
 }
 
-// MARK: - MarkRow
+// MARK: - Детали предмета
 
-struct MarkRow: View {
-    let mark: Mark
-    let theme: AppTheme
+struct SubjectDetailScreen: View {
+    @EnvironmentObject var theme: AppTheme
+    @Environment(\.presentationMode) var presentationMode
+    let subject: Subject
+
+    private var subjectMarks: [Mark] {
+        DemoData.recentMarks.filter { $0.subject == subject.name }
+    }
 
     var body: some View {
-        HStack(spacing: 14) {
-            // Значок типа оценки
-            Image(systemName: markIcon(for: mark.type))
-                .font(.system(size: 16))
-                .foregroundColor(markColor(for: mark.value))
-                .frame(width: 24)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(mark.subjectName)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundColor(theme.onSurface)
-                Text(mark.date, style: .date)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(theme.onSurfaceVariant)
+        ScreenScaffold(title: subject.name, subtitle: subject.teacher, showBack: true) {
+            MeshCard(padding: 18) {
+                HStack(spacing: 18) {
+                    VStack(spacing: 2) {
+                        Text(subject.averageText)
+                            .font(.mesh(40, .bold, rounded: true))
+                            .foregroundColor(theme.scoreColor(Int(subject.average.rounded())))
+                        Text("средний балл")
+                            .font(.mesh(11))
+                            .foregroundColor(theme.onSurfaceVariant)
+                    }
+                    DividerLine()
+                        .frame(width: 1, height: 50)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Оценок: \(subject.marks.count)")
+                            .font(.mesh(14, .semibold))
+                            .foregroundColor(theme.onSurface)
+                        Text("Итоговая: \(subject.average >= 4.5 ? "5" : subject.average >= 3.5 ? "4" : "3")")
+                            .font(.mesh(13))
+                            .foregroundColor(theme.onSurfaceVariant)
+                        Text("2-я четверть")
+                            .font(.mesh(12))
+                            .foregroundColor(theme.primary)
+                    }
+                    Spacer()
+                }
             }
 
-            Spacer()
-
-            // Значение оценки
-            VStack(alignment: .trailing, spacing: 2) {
-                Text("\(mark.value)")
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundColor(markColor(for: mark.value))
-                Text("/\(mark.maxValue)")
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(theme.onSurfaceVariant)
+            VStack(spacing: 10) {
+                SectionHeader(title: "Все оценки")
+                ForEach(subjectMarks) { mark in
+                    MeshCard(padding: 14) {
+                        HStack(spacing: 12) {
+                            ScoreBadge(value: mark.value, size: 40)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(mark.comment)
+                                    .font(.mesh(14, .semibold))
+                                    .foregroundColor(theme.onSurface)
+                                Text("Вес \(mark.weight) · \(mark.date)")
+                                    .font(.mesh(11))
+                                    .foregroundColor(theme.onSurfaceVariant)
+                            }
+                            Spacer()
+                        }
+                    }
+                }
             }
 
-            if mark.isAbsent {
-                Text("Н")
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(theme.error)
-                    .clipShape(SmallPillShape())
+            if subjectMarks.isEmpty {
+                EmptyStateView(icon: "star",
+                               title: "Пока нет оценок",
+                               message: "Оценки появятся после проверки работ")
             }
-        }
-        .padding(.vertical, 4)
-    }
-
-    private func markColor(for value: Int) -> Color {
-        switch value {
-        case 5: return Color("MeshMark5")
-        case 4: return Color("MeshMark4")
-        case 3: return Color("MeshMark3")
-        case 2: return Color("MeshMark2")
-        default: return theme.onSurfaceVariant
-        }
-    }
-
-    private func markIcon(for type: String) -> String {
-        switch type.lowercased() {
-        case "контрольная": return "checkmark.seal.fill"
-        case "экзамен": return "star.fill"
-        case "текущая": return "checkmark.circle.fill"
-        default: return "circle.fill"
         }
     }
 }
