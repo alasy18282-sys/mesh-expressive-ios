@@ -22,7 +22,7 @@ jobs:
 
       - name: Сборка для iPhone (без подписи)
         run: |
-          xcodebuild -project MeshExpressive.xcodeproj -target MeshExpressive -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" -derivedDataPath build/DerivedData build
+          xcodebuild -project MeshExpressive.xcodeproj -scheme MeshExpressive -target MeshExpressive -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" -derivedDataPath build/DerivedData build
 
       - name: Создание .ipa
         run: |
