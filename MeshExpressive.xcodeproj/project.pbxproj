@@ -7,41 +7,41 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1406B11EBACF57902C183B0C /* MeshExpressiveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 208296402163CF99FCDFDFF9 /* MeshExpressiveApp.swift */; };
-		EE515A1460E76DEBDD81E147 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB381D56D0A13492CA83722 /* AppTheme.swift */; };
-		3878816938650FAC0E1D78C3 /* AppShapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F842CC45A0AE958DD00C4C9 /* AppShapes.swift */; };
-		92D7CE04B8797DAF758AD4D4 /* MeshModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37FF0BCA30C94B8559CA93F7 /* MeshModels.swift */; };
-		0F768B0A87AADFB188F51279 /* MeshApiService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A57520E42146FC565540FD /* MeshApiService.swift */; };
-		6BC4B0D5B7A2DF2EE252774F /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 499F8BAE23DDD0F73660E2E9 /* SessionManager.swift */; };
-		7A68244822FA1221F7C042F8 /* AuthScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6E2C340DAE128FAD9B9E972 /* AuthScreen.swift */; };
-		40201BC78ACE13746D588CBF /* DashboardScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FA0E9DE8706BD492F9E95EC /* DashboardScreen.swift */; };
-		B01011F6313EC487FD6314DB /* MarksScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E733EC55D99C8AC460758FF8 /* MarksScreen.swift */; };
-		7BF03CE259DD011E36C890D5 /* ScheduleScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48C44FBA76CF9A4DB0A8E7BC /* ScheduleScreen.swift */; };
-		99DFCBE0522C7D12CD851F6D /* HomeworkScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8322B0A9A31612647B2DEF27 /* HomeworkScreen.swift */; };
-		1B4ABDE2DD9B3B2B93DBB1FE /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D62DE9D38E238ECE02DEEDF /* SettingsScreen.swift */; };
+		5D8DBBD73C8344B5227BEB3A /* MeshExpressiveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A437380407FD3C80F8907920 /* MeshExpressiveApp.swift */; };
+		38EC79CC51DA3E0448428703 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A9702FC9DF23F4F611CEFB4 /* AppTheme.swift */; };
+		226C2211892F1962135F1069 /* AppShapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F787A0E068EE7303D316C5CF /* AppShapes.swift */; };
+		3D6FC6E224847B8A418ED6F7 /* MeshModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8130A15961C32432942FDD46 /* MeshModels.swift */; };
+		E9DD35AD2B41EBBE36EEA495 /* MeshApiService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F3D92F37769BEF86FBFEA6 /* MeshApiService.swift */; };
+		21D138DCFC291C745818ABAC /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60D1C7F6787A6CC069F915F /* SessionManager.swift */; };
+		EF7296B8D9600BCF562C737E /* AuthScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAF17A7EC0C8564FBCB2785 /* AuthScreen.swift */; };
+		1D8116C4E4A8064EEA720C39 /* DashboardScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2A0BA2B684982966E74027 /* DashboardScreen.swift */; };
+		B8116E8529B3B23CAC976F72 /* MarksScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F999007F48F17499592EA54 /* MarksScreen.swift */; };
+		E385E4DFDF2675C844843723 /* ScheduleScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35A79A604AE8DDB827C4BC12 /* ScheduleScreen.swift */; };
+		B5AAB6A2EC5D3A04F54E34C6 /* HomeworkScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D78F8BB13986635E368E7886 /* HomeworkScreen.swift */; };
+		9A132742B4B29BC4E9DAEF35 /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B2D04681D7545B4D13BE5C3 /* SettingsScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		208296402163CF99FCDFDFF9 /* MeshExpressiveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshExpressiveApp.swift; sourceTree = "<group>"; };
-		6DB381D56D0A13492CA83722 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
-		5F842CC45A0AE958DD00C4C9 /* AppShapes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShapes.swift; sourceTree = "<group>"; };
-		37FF0BCA30C94B8559CA93F7 /* MeshModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshModels.swift; sourceTree = "<group>"; };
-		C4A57520E42146FC565540FD /* MeshApiService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshApiService.swift; sourceTree = "<group>"; };
-		499F8BAE23DDD0F73660E2E9 /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionManager.swift; sourceTree = "<group>"; };
-		A6E2C340DAE128FAD9B9E972 /* AuthScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthScreen.swift; sourceTree = "<group>"; };
-		2FA0E9DE8706BD492F9E95EC /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreen.swift; sourceTree = "<group>"; };
-		E733EC55D99C8AC460758FF8 /* MarksScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarksScreen.swift; sourceTree = "<group>"; };
-		48C44FBA76CF9A4DB0A8E7BC /* ScheduleScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleScreen.swift; sourceTree = "<group>"; };
-		8322B0A9A31612647B2DEF27 /* HomeworkScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeworkScreen.swift; sourceTree = "<group>"; };
-		2D62DE9D38E238ECE02DEEDF /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
-		917F5C209048900607614E19 /* MeshExpressive.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeshExpressive.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A437380407FD3C80F8907920 /* MeshExpressiveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshExpressiveApp.swift; sourceTree = "<group>"; };
+		9A9702FC9DF23F4F611CEFB4 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		F787A0E068EE7303D316C5CF /* AppShapes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShapes.swift; sourceTree = "<group>"; };
+		8130A15961C32432942FDD46 /* MeshModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshModels.swift; sourceTree = "<group>"; };
+		76F3D92F37769BEF86FBFEA6 /* MeshApiService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshApiService.swift; sourceTree = "<group>"; };
+		D60D1C7F6787A6CC069F915F /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionManager.swift; sourceTree = "<group>"; };
+		FBAF17A7EC0C8564FBCB2785 /* AuthScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthScreen.swift; sourceTree = "<group>"; };
+		CC2A0BA2B684982966E74027 /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreen.swift; sourceTree = "<group>"; };
+		5F999007F48F17499592EA54 /* MarksScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarksScreen.swift; sourceTree = "<group>"; };
+		35A79A604AE8DDB827C4BC12 /* ScheduleScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleScreen.swift; sourceTree = "<group>"; };
+		D78F8BB13986635E368E7886 /* HomeworkScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeworkScreen.swift; sourceTree = "<group>"; };
+		7B2D04681D7545B4D13BE5C3 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		E8FF23E1CF0CC2812BE2686A /* MeshExpressive.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeshExpressive.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		BC03B99589EDF76355ECD99F = {
+		5F8FCBE2865A20B5A26C883C = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -51,30 +51,29 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		F2396176BB38AA14101ACE3B = {
+		451D367561BCA666A648C0AF = {
 			isa = PBXGroup;
 			children = (
-				208296402163CF99FCDFDFF9 /* MeshExpressiveApp.swift */,
-				6DB381D56D0A13492CA83722 /* AppTheme.swift */,
-				5F842CC45A0AE958DD00C4C9 /* AppShapes.swift */,
-				37FF0BCA30C94B8559CA93F7 /* MeshModels.swift */,
-				C4A57520E42146FC565540FD /* MeshApiService.swift */,
-				499F8BAE23DDD0F73660E2E9 /* SessionManager.swift */,
-				A6E2C340DAE128FAD9B9E972 /* AuthScreen.swift */,
-				2FA0E9DE8706BD492F9E95EC /* DashboardScreen.swift */,
-				E733EC55D99C8AC460758FF8 /* MarksScreen.swift */,
-				48C44FBA76CF9A4DB0A8E7BC /* ScheduleScreen.swift */,
-				8322B0A9A31612647B2DEF27 /* HomeworkScreen.swift */,
-				2D62DE9D38E238ECE02DEEDF /* SettingsScreen.swift */,
-				917F5C209048900607614E19 /* MeshExpressive.app */,
+				A437380407FD3C80F8907920 /* MeshExpressiveApp.swift */,
+				9A9702FC9DF23F4F611CEFB4 /* AppTheme.swift */,
+				F787A0E068EE7303D316C5CF /* AppShapes.swift */,
+				8130A15961C32432942FDD46 /* MeshModels.swift */,
+				76F3D92F37769BEF86FBFEA6 /* MeshApiService.swift */,
+				D60D1C7F6787A6CC069F915F /* SessionManager.swift */,
+				FBAF17A7EC0C8564FBCB2785 /* AuthScreen.swift */,
+				CC2A0BA2B684982966E74027 /* DashboardScreen.swift */,
+				5F999007F48F17499592EA54 /* MarksScreen.swift */,
+				35A79A604AE8DDB827C4BC12 /* ScheduleScreen.swift */,
+				D78F8BB13986635E368E7886 /* HomeworkScreen.swift */,
+				7B2D04681D7545B4D13BE5C3 /* SettingsScreen.swift */,
 			);
 			path = "";
 			sourceTree = "<group>";
 		};
-		3281D8BEFE21EC23CD3CAFB8 = {
+		E4C57ABB91D32F2AE1534517 = {
 			isa = PBXGroup;
 			children = (
-				917F5C209048900607614E19 /* MeshExpressive.app */,
+				E8FF23E1CF0CC2812BE2686A /* MeshExpressive.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -82,14 +81,14 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		395E5300A7FA6B4307FEF32C /* MeshExpressive */ = {
+		85982C04857FF831B391BDCB /* MeshExpressive */ = {
 			isa = PBXNativeTarget;
 			buildActionMask = 2147483647;
-			buildConfigurationList = 3D12F4CFCDC3FDEFAF88E079 /* Build configuration list for PBXNativeTarget "MeshExpressive" */;
+			buildConfigurationList = C6A1E71BBE92C4F120415001 /* Build configuration list for PBXNativeTarget "MeshExpressive" */;
 			buildPhases = (
-				B41EC50B064D2BAC53BA0213 /* Sources */,
-				BC03B99589EDF76355ECD99F /* Frameworks */,
-				C1C53F372713374DAD92801C /* Resources */,
+				6855781BE39C0224DE428B23 /* Sources */,
+				5F8FCBE2865A20B5A26C883C /* Frameworks */,
+				95233568C816B09490C0B7CB /* Resources */,
 			);
 			buildRules = (
 			);
@@ -97,44 +96,44 @@
 			);
 			name = MeshExpressive;
 			productName = MeshExpressive;
-			productReference = 917F5C209048900607614E19 /* MeshExpressive.app */;
+			productReference = E8FF23E1CF0CC2812BE2686A /* MeshExpressive.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		D8213DBBFB00D48F44327911 = {
+		90AF4276A748B2CA4B044DDB = {
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1420;
 				LastUpgradeCheck = 1420;
 				TargetAttributes = {
-					395E5300A7FA6B4307FEF32C = {
+					85982C04857FF831B391BDCB = {
 						CreatedOnToolsVersion = 14.2;
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = 994435D89B67DA7F5793260E /* Build configuration list for PBXProject "MeshExpressive" */;
+			buildConfigurationList = 277C72629E8A1B2334546EC4 /* Build configuration list for PBXProject "MeshExpressive" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 			);
-			mainGroup = F2396176BB38AA14101ACE3B;
-			productRefGroup = 3281D8BEFE21EC23CD3CAFB8;
+			mainGroup = 451D367561BCA666A648C0AF;
+			productRefGroup = E4C57ABB91D32F2AE1534517;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				395E5300A7FA6B4307FEF32C /* MeshExpressive */,
+				85982C04857FF831B391BDCB /* MeshExpressive */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		C1C53F372713374DAD92801C = {
+		95233568C816B09490C0B7CB = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -144,22 +143,22 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		B41EC50B064D2BAC53BA0213 /* Sources */ = {
+		6855781BE39C0224DE428B23 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1406B11EBACF57902C183B0C /* MeshExpressiveApp.swift in Sources */,
-				EE515A1460E76DEBDD81E147 /* AppTheme.swift in Sources */,
-				3878816938650FAC0E1D78C3 /* AppShapes.swift in Sources */,
-				92D7CE04B8797DAF758AD4D4 /* MeshModels.swift in Sources */,
-				0F768B0A87AADFB188F51279 /* MeshApiService.swift in Sources */,
-				6BC4B0D5B7A2DF2EE252774F /* SessionManager.swift in Sources */,
-				7A68244822FA1221F7C042F8 /* AuthScreen.swift in Sources */,
-				40201BC78ACE13746D588CBF /* DashboardScreen.swift in Sources */,
-				B01011F6313EC487FD6314DB /* MarksScreen.swift in Sources */,
-				7BF03CE259DD011E36C890D5 /* ScheduleScreen.swift in Sources */,
-				99DFCBE0522C7D12CD851F6D /* HomeworkScreen.swift in Sources */,
-				1B4ABDE2DD9B3B2B93DBB1FE /* SettingsScreen.swift in Sources */,
+				5D8DBBD73C8344B5227BEB3A /* MeshExpressiveApp.swift in Sources */,
+				38EC79CC51DA3E0448428703 /* AppTheme.swift in Sources */,
+				226C2211892F1962135F1069 /* AppShapes.swift in Sources */,
+				3D6FC6E224847B8A418ED6F7 /* MeshModels.swift in Sources */,
+				E9DD35AD2B41EBBE36EEA495 /* MeshApiService.swift in Sources */,
+				21D138DCFC291C745818ABAC /* SessionManager.swift in Sources */,
+				EF7296B8D9600BCF562C737E /* AuthScreen.swift in Sources */,
+				1D8116C4E4A8064EEA720C39 /* DashboardScreen.swift in Sources */,
+				B8116E8529B3B23CAC976F72 /* MarksScreen.swift in Sources */,
+				E385E4DFDF2675C844843723 /* ScheduleScreen.swift in Sources */,
+				B5AAB6A2EC5D3A04F54E34C6 /* HomeworkScreen.swift in Sources */,
+				9A132742B4B29BC4E9DAEF35 /* SettingsScreen.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -172,51 +171,22 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		41D6EC8E6E019C323D1339B4 /* Debug */ = {
+		ABCBD2C90FBCF6ADFDF0E033 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"\$(inherited)",
 				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
-				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = -Onone;
-				SWIFT_VERSION = 5.0;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Debug;
-		};
-		05D2C7B5665396F5C69AF85F /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -225,15 +195,8 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
-				COPY_PHASE_STRIP = YES;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"\$(inherited)",
-				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
@@ -242,38 +205,77 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = -O;
 				SWIFT_VERSION = 5.0;
 				VALIDATE_PRODUCT = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "ru.mesh.expressive";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		84C9D337DBB2D091A51831B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"\$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = -O;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "ru.mesh.expressive";
+				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		994435D89B67DA7F5793260E /* Build configuration list for PBXProject "MeshExpressive" */ = {
+		277C72629E8A1B2334546EC4 /* Build configuration list for PBXProject "MeshExpressive" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				41D6EC8E6E019C323D1339B4 /* Debug */,
-				05D2C7B5665396F5C69AF85F /* Release */,
+				ABCBD2C90FBCF6ADFDF0E033 /* Debug */,
+				84C9D337DBB2D091A51831B4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		3D12F4CFCDC3FDEFAF88E079 /* Build configuration list for PBXNativeTarget "MeshExpressive" */ = {
+		C6A1E71BBE92C4F120415001 /* Build configuration list for PBXNativeTarget "MeshExpressive" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				41D6EC8E6E019C323D1339B4 /* Debug */,
-				05D2C7B5665396F5C69AF85F /* Release */,
+				ABCBD2C90FBCF6ADFDF0E033 /* Debug */,
+				84C9D337DBB2D091A51831B4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = D8213DBBFB00D48F44327911;
+	rootObject = 90AF4276A748B2CA4B044DDB;
 }
