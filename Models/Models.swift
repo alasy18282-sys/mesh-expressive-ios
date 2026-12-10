@@ -135,7 +135,7 @@ struct Classmate: Identifiable, Hashable {
     var tintIndex: Int = 0
 }
 
-struct Circle: Identifiable, Hashable {
+struct Club: Identifiable, Hashable {
     let id: String
     let name: String
     let category: String
@@ -400,18 +400,18 @@ enum DemoData {
         Classmate(id: "c8", name: "Максим Смирнов", isOnline: true, status: "В школе", tintIndex: 7)
     ]
 
-    static let circles: [Circle] = [
-        Circle(id: "cl1", name: "Робототехника", category: "Техническое", schedule: "Вт, Чт · 14:30–15:30",
+    static let circles: [Club] = [
+        Club(id: "cl1", name: "Робототехника", category: "Техническое", schedule: "Вт, Чт · 14:30–15:30",
                place: "каб. 402", isEnrolled: true, icon: "gearshape.2.fill"),
-        Circle(id: "cl2", name: "Шахматный клуб", category: "Интеллектуальное", schedule: "Ср · 15:00–16:00",
+        Club(id: "cl2", name: "Шахматный клуб", category: "Интеллектуальное", schedule: "Ср · 15:00–16:00",
                place: "каб. 210", isEnrolled: true, icon: "checkerboard.rectangle"),
-        Circle(id: "cl3", name: "Театральная студия", category: "Творческое", schedule: "Пт · 16:00–17:30",
+        Club(id: "cl3", name: "Театральная студия", category: "Творческое", schedule: "Пт · 16:00–17:30",
                place: "актовый зал", isEnrolled: false, icon: "theatermasks.fill"),
-        Circle(id: "cl4", name: "Баскетбол", category: "Спортивное", schedule: "Пн, Сб · 15:00–16:30",
+        Club(id: "cl4", name: "Баскетбол", category: "Спортивное", schedule: "Пн, Сб · 15:00–16:30",
                place: "спортзал", isEnrolled: false, icon: "basketball.fill"),
-        Circle(id: "cl5", name: "Медиакласс", category: "Медиа", schedule: "Чт · 15:30–17:00",
+        Club(id: "cl5", name: "Медиакласс", category: "Медиа", schedule: "Чт · 15:30–17:00",
                place: "каб. 118", isEnrolled: true, icon: "camera.fill"),
-        Circle(id: "cl6", name: "Олимпиадная математика", category: "Наука", schedule: "Сб · 10:00–11:30",
+        Club(id: "cl6", name: "Олимпиадная математика", category: "Наука", schedule: "Сб · 10:00–11:30",
                place: "каб. 214", isEnrolled: false, icon: "function")
     ]
 

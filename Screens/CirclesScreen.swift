@@ -14,7 +14,7 @@ struct CirclesScreen: View {
 
     private let categories = ["Все", "Техническое", "Творческое", "Спортивное", "Наука"]
 
-    private var items: [Circle] {
+    private var items: [Club] {
         if category == 0 { return DemoData.circles }
         return DemoData.circles.filter { $0.category == categories[category] }
     }
@@ -44,7 +44,7 @@ struct CirclesScreen: View {
         }
     }
 
-    private func circleCard(_ circle: Circle) -> some View {
+    private func circleCard(_ circle: Club) -> some View {
         let isOn = enrolled.contains(circle.id)
         return MeshCard(padding: 14) {
             VStack(alignment: .leading, spacing: 12) {
