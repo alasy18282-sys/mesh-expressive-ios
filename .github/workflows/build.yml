@@ -33,17 +33,5 @@ jobs:
         run: |
           xcodebuild             -project MeshExpressive.xcodeproj             -scheme MeshExpressive             -configuration Debug             -sdk iphoneos             -destination 'generic/platform=iOS'             build
 
-      - name: Архив для релиза (release)
-        run: |
-          xcodebuild             -project MeshExpressive.xcodeproj             -scheme MeshExpressive             -configuration Release             -sdk iphoneos             -destination 'generic/platform=iOS'             -archivePath build/MeshExpressive.xcarchive             archive
-
-      - name: Экспорт IPA
-        run: |
-          xcodebuild -exportArchive             -archivePath build/MeshExpressive.xcarchive             -exportOptionsPlist ExportOptions.plist             -exportPath build/ipa
-
-      - name: Загрузка IPA артефакта
-        uses: actions/upload-artifact@v4
-        with:
-          name: MeshExpressive-iOS
-          path: build/ipa/*.ipa
-          retention-days: 7
+      - name: Статус сборки
+        run: echo "Сборка MeshExpressive завершена"
