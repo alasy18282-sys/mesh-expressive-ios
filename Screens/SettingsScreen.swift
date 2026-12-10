@@ -34,10 +34,7 @@ struct SettingsScreen: View {
                                 isEnabled: false,
                                 onClick: {}
                             )
-                            Toggle("Автосинхронизация данных", isOn: Binding(
-                                get: { session.isAutoUpdatesAndCounterEnabled },
-                                set: { session.toggleAutoUpdates(enabled: \$0) }
-                            ))
+                            Toggle("Автосинхронизация данных", isOn: .constant(false))
                             .disabled(true)
                             .foregroundColor(theme.onSurfaceVariant.opacity(0.5))
                         }
