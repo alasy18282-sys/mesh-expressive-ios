@@ -32,12 +32,18 @@ struct SmallPillShape: Shape {
 
 struct MeshCard<Content: View>: View {
     @EnvironmentObject var theme: AppTheme
-    var padding: CGFloat = 16
-    var background: Color? = nil
-    @ViewBuilder var content: () -> Content
+    var padding: CGFloat
+    var background: Color?
+    let content: Content
+
+    init(padding: CGFloat = 16, background: Color? = nil, @ViewBuilder content: () -> Content) {
+        self.padding = padding
+        self.background = background
+        self.content = content()
+    }
 
     var body: some View {
-        content()
+        content
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(background ?? theme.surfaceContainer)
@@ -381,11 +387,23 @@ struct EmptyStateView: View {
 struct ScreenScaffold<Content: View>: View {
     @EnvironmentObject var theme: AppTheme
     let title: String
-    var subtitle: String? = nil
-    var showBack: Bool = false
-    var trailing: AnyView? = nil
+    var subtitle: String?
+    var showBack: Bool
+    var trailing: AnyView?
     @Environment(\.presentationMode) var presentationMode
-    @ViewBuilder var content: () -> Content
+    let content: Content
+
+    init(title: String,
+         subtitle: String? = nil,
+         showBack: Bool = false,
+         trailing: AnyView? = nil,
+         @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.subtitle = subtitle
+        self.showBack = showBack
+        self.trailing = trailing
+        self.content = content()
+    }
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -422,7 +440,7 @@ struct ScreenScaffold<Content: View>: View {
 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 18) {
-                        content()
+                        content
                     }
                     .padding(.horizontal, 16)
                     .padding(.bottom, 32)
