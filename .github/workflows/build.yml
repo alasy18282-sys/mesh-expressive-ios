@@ -1,0 +1,49 @@
+name: Build iOS (MeshExpressive)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout исходников
+        uses: actions/checkout@v4
+
+      - name: Установка Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest
+
+      - name: Кэширование зависимостей
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/Library/Developer/Xcode/DerivedData
+            ~/Library/Caches/CocoaPods
+          key: ${{ runner.os }}-xcode-${{ hashFiles('**/Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-xcode-
+
+      - name: Сборка проекта (debug)
+        run: |
+          xcodebuild             -project MeshExpressive.xcodeproj             -scheme MeshExpressive             -configuration Debug             -sdk iphoneos             -destination 'generic/platform=iOS'             build
+
+      - name: Архив для релиза (release)
+        run: |
+          xcodebuild             -project MeshExpressive.xcodeproj             -scheme MeshExpressive             -configuration Release             -sdk iphoneos             -destination 'generic/platform=iOS'             -archivePath build/MeshExpressive.xcarchive             archive
+
+      - name: Экспорт IPA
+        run: |
+          xcodebuild -exportArchive             -archivePath build/MeshExpressive.xcarchive             -exportOptionsPlist ExportOptions.plist             -exportPath build/ipa
+
+      - name: Загрузка IPA артефакта
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeshExpressive-iOS
+          path: build/ipa/*.ipa
+          retention-days: 7
