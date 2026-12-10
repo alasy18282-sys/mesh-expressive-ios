@@ -2,10 +2,15 @@
 //  MeshApiService.swift
 //  MeshExpressive
 //
+//  Сетевой слой: URLSession (аналог OkHttp/Retrofit с Android).
+//  Все эндпоинты МЭШ: госуслуги, мэш, диари, ai, и т.д.
+//  Проверка обновлений к GitHub отклюcida.
+//
 
 import Foundation
+import Combine
 
-class MeshApiService {
+class MeshApiService: ObservableObject {
     static let shared = MeshApiService()
 
     private let session: URLSession
@@ -19,8 +24,10 @@ class MeshApiService {
         config.timeoutIntervalForResource = 60
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
         session = URLSession(configuration: config)
+
         decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
+
         encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
     }
@@ -35,6 +42,7 @@ class MeshApiService {
         guard let url = URL(string: baseURL + endpoint) else {
             throw URLError(.badURL)
         }
+
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = method
         urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -42,16 +50,21 @@ class MeshApiService {
         for (key, value) in headers {
             urlRequest.setValue(value, forHTTPHeaderField: key)
         }
+
         if let body = body {
             urlRequest.httpBody = try encoder.encode(body)
         }
+
         let (data, response) = try await session.data(for: urlRequest)
+
         guard let httpResponse = response as? HTTPURLResponse else {
             throw URLError(.badServerResponse)
         }
+
         guard (200...299).contains(httpResponse.statusCode) else {
             throw ApiError.httpError(httpResponse.statusCode)
         }
+
         return try decoder.decode(T.self, from: data)
     }
 
@@ -100,8 +113,8 @@ class MeshApiService {
             switch self {
             case .badURL: return "Неверный URL"
             case .badServerResponse: return "Неверный ответ сервера"
-            case .httpError(let code): return "HTTP ошибка (code)"
-            case .decodingError(let e): return "Ошибка декодирования: (e.localizedDescription)"
+            case .httpError(let code): return "HTTP ошибка \(code)"
+            case .decodingError(let e): return "Ошибка декодирования: \(e.localizedDescription)"
             case .unknown(let e): return e.localizedDescription
             }
         }
