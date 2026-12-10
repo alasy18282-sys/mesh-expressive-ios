@@ -2,6 +2,9 @@
 //  MarksScreen.swift
 //  MeshExpressive
 //
+//  Экран оценок по предметам.
+//  Аналог MarksScreen.kt с Android.
+//
 
 import SwiftUI
 
@@ -16,6 +19,7 @@ struct MarksScreen: View {
         NavigationView {
             ZStack {
                 theme.surface.ignoresSafeArea()
+
                 if isLoading {
                     ProgressView("Загрузка оценок...")
                 } else {
@@ -57,10 +61,14 @@ struct MarksScreen: View {
         isLoading = true
         do {
             subjectMarks = try await api.fetchMarks()
-        } catch {}
+        } catch {
+            // Ошибка загрузки
+        }
         isLoading = false
     }
 }
+
+// MARK: - MarkRow
 
 struct MarkRow: View {
     let mark: Mark
@@ -68,10 +76,12 @@ struct MarkRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
+            // Значок типа оценки
             Image(systemName: markIcon(for: mark.type))
                 .font(.system(size: 16))
                 .foregroundColor(markColor(for: mark.value))
                 .frame(width: 24)
+
             VStack(alignment: .leading, spacing: 2) {
                 Text(mark.subjectName)
                     .font(.system(size: 15, weight: .semibold))
@@ -80,15 +90,19 @@ struct MarkRow: View {
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(theme.onSurfaceVariant)
             }
+
             Spacer()
+
+            // Значение оценки
             VStack(alignment: .trailing, spacing: 2) {
-                Text("(mark.value)")
+                Text("\(mark.value)")
                     .font(.system(size: 20, weight: .bold))
                     .foregroundColor(markColor(for: mark.value))
-                Text("/(mark.maxValue)")
+                Text("/\(mark.maxValue)")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(theme.onSurfaceVariant)
             }
+
             if mark.isAbsent {
                 Text("Н")
                     .font(.system(size: 12, weight: .bold))
@@ -104,10 +118,10 @@ struct MarkRow: View {
 
     private func markColor(for value: Int) -> Color {
         switch value {
-        case 5: return Color("MeshMark5") ?? Color.green
-        case 4: return Color("MeshMark4") ?? Color.blue
-        case 3: return Color("MeshMark3") ?? Color.orange
-        case 2: return Color("MeshMark2") ?? Color.red
+        case 5: return Color("MeshMark5")
+        case 4: return Color("MeshMark4")
+        case 3: return Color("MeshMark3")
+        case 2: return Color("MeshMark2")
         default: return theme.onSurfaceVariant
         }
     }
