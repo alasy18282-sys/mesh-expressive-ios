@@ -9,7 +9,7 @@ on:
       version:
         description: "Версия релиза"
         required: false
-        default: "2.9.7"
+        default: "3.0.1"
 
 jobs:
   build:
@@ -35,28 +35,38 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-xcode-
 
-      - name: Сборка для симулятора (без подписи)
+      - name: Сборка для iPhone (без подписи)
         run: |
           xcodebuild \
             -project MeshExpressive.xcodeproj \
-            -scheme MeshExpressive \
+            -target MeshExpressive \
             -configuration Debug \
-            -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/DerivedData \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Архивация .app
+      - name: Поиск собранного .app
+        id: find_app
         run: |
-          APP_PATH=$(find build/DerivedData -name "MeshExpressive.app" -type d | head -1)
-          echo "APP_PATH=$APP_PATH" >> $GITHUB_ENV
-          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" build/MeshExpressive.app.zip
+          APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData -name "MeshExpressive.app" -type d | head -1)
+          echo "APP_PATH=$APP_PATH" >> $GITHUB_OUTPUT
+          echo "Найдено: $APP_PATH"
 
-      - name: Загрузка артефакта
+      - name: Создание Payload и .ipa
+        run: |
+          APP_PATH=${{ steps.find_app.outputs.APP_PATH }}
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          cd Payload && zip -r ../MeshExpressive.ipa * && cd ..
+          ls -la MeshExpressive.ipa
+
+      - name: Загрузка артефакта .ipa
         uses: actions/upload-artifact@v4
         with:
-          name: MeshExpressive-iOS-app
-          path: build/MeshExpressive.app.zip
+          name: MeshExpressive-iOS-ipa
+          path: MeshExpressive.ipa
           retention-days: 7
 
       - name: Создание GitHub Release
@@ -66,7 +76,7 @@ jobs:
         run: |
           RELEASE_TAG=${{ github.ref_name }}
           if [ -z "$RELEASE_TAG" ]; then
-            RELEASE_TAG=${{ github.event.inputs.version || '2.9.7' }}
+            RELEASE_TAG=${{ github.event.inputs.version || '3.0.1' }}
           fi
           RELEASE_NAME="MeshExpressive iOS ${RELEASE_TAG}"
           gh release create "$RELEASE_TAG" \
@@ -74,8 +84,5 @@ jobs:
             --notes "Сборка iOS клиента Дневник МЭШ (mesh_expressive 2.9.7 порт).
 Bundle ID: ru.mesh.expressive.ios (не конфликтует с оригинальным МЭШ).
 Проверка обновлений отключена.
-Собрано на GitHub Actions macOS runner." \
-            build/MeshExpressive.app.zip || true
-
-      - name: Статус
-        run: echo "Готово: MeshExpressive iOS собран. Артефакт: MeshExpressive.app.zip"
+Подпишите через iLoader / SideLoadly." \
+            MeshExpressive.ipa || true
