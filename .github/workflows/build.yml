@@ -22,11 +22,11 @@ jobs:
 
       - name: Сборка для iPhone (без подписи)
         run: |
-          xcodebuild -project MeshExpressive.xcodeproj -scheme MeshExpressive -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" -derivedDataPath build/DerivedData build
+          xcodebuild -project MeshExpressive.xcodeproj -target MeshExpressive -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build
 
       - name: Создание .ipa
         run: |
-          APP_PATH=$(find build/DerivedData -name "MeshExpressive.app" -type d | head -1)
+          APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData -name "MeshExpressive.app" -type d | head -1)
           echo "APP_PATH=$APP_PATH"
           rm -rf Payload MeshExpressive.ipa
           mkdir -p Payload
