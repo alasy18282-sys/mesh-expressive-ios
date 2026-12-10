@@ -4,7 +4,7 @@
 //
 //  Сетевой слой: URLSession (аналог OkHttp/Retrofit с Android).
 //  Все эндпоинты МЭШ: госуслуги, мэш, диари, ai, и т.д.
-//  Проверка обновлений к GitHub отклюcida.
+//  Проверка обновлений к GitHub отключена.
 //
 
 import Foundation
@@ -69,11 +69,11 @@ class MeshApiService: ObservableObject {
     }
 
     func login(login: String, password: String, region: String?) async throws -> AuthResponse {
-        let request = AuthRequest(login: login, password: password, region: region)
-        return try await request(
+        let authRequest = AuthRequest(login: login, password: password, region: region)
+        return try await authRequest(
             endpoint: "/auth/login",
             method: "POST",
-            body: request,
+            body: authRequest,
             responseType: AuthResponse.self
         )
     }
