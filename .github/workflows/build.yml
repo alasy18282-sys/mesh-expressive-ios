@@ -4,12 +4,6 @@ on:
   push:
     tags:
       - "v*"
-  workflow_dispatch:
-    inputs:
-      version:
-        description: "Версия релиза"
-        required: false
-        default: "3.0.2"
 
 jobs:
   build:
@@ -29,43 +23,18 @@ jobs:
         run: |
           xcodebuild -project MeshExpressive.xcodeproj -target MeshExpressive -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build
 
-      - name: Поиск собранного .app
-        id: find_app
+      - name: Создание .ipa
         run: |
           APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData -name "MeshExpressive.app" -type d | head -1)
-          echo "APP_PATH=$APP_PATH" >> $GITHUB_OUTPUT
-          echo "Найдено: $APP_PATH"
-
-      - name: Создание Payload и .ipa
-        run: |
-          APP_PATH=${{ steps.find_app.outputs.APP_PATH }}
           rm -rf Payload MeshExpressive.ipa
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
           cd Payload && zip -r ../MeshExpressive.ipa * && cd ..
           ls -la MeshExpressive.ipa
 
-      - name: Загрузка артефакта .ipa
+      - name: Загрузка артефакта
         uses: actions/upload-artifact@v4
         with:
           name: MeshExpressive-iOS-ipa
           path: MeshExpressive.ipa
           retention-days: 7
-
-      - name: Создание GitHub Release
-        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          RELEASE_TAG=${{ github.ref_name }}
-          if [ -z "$RELEASE_TAG" ]; then
-            RELEASE_TAG=${{ github.event.inputs.version || '3.0.2' }}
-          fi
-          RELEASE_NAME="MeshExpressive iOS ${RELEASE_TAG}"
-          gh release create "$RELEASE_TAG" \
-            --title "$RELEASE_NAME" \
-            --notes "Сборка iOS клиента Дневник МЭШ (mesh_expressive 2.9.7 порт).
-Bundle ID: ru.mesh.expressive.ios (не конфликтует с оригинальным МЭШ).
-Проверка обновлений отключена.
-Подпишите через iLoader / SideLoadly." \
-            MeshExpressive.ipa || true
