@@ -70,7 +70,7 @@ class MeshApiService: ObservableObject {
 
     func login(login: String, password: String, region: String?) async throws -> AuthResponse {
         let authRequest = AuthRequest(login: login, password: password, region: region)
-        return try await authRequest(
+        return try await request(
             endpoint: "/auth/login",
             method: "POST",
             body: authRequest,
