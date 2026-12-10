@@ -2,6 +2,9 @@
 //  SettingsScreen.swift
 //  MeshExpressive
 //
+//  Экран настроек.
+//  Проверка обновлений отключена по протоколу МОРН.
+//
 
 import SwiftUI
 
@@ -15,6 +18,7 @@ struct SettingsScreen: View {
         NavigationView {
             ZStack {
                 theme.surface.ignoresSafeArea()
+
                 List {
                     Section {
                         VStack(alignment: .leading, spacing: 12) {
@@ -32,7 +36,7 @@ struct SettingsScreen: View {
                             )
                             Toggle("Автосинхронизация данных", isOn: Binding(
                                 get: { session.isAutoUpdatesAndCounterEnabled },
-                                set: { session.toggleAutoUpdates(enabled: $0) }
+                                set: { session.toggleAutoUpdates(enabled: \$0) }
                             ))
                             .disabled(true)
                             .foregroundColor(theme.onSurfaceVariant.opacity(0.5))
@@ -41,6 +45,7 @@ struct SettingsScreen: View {
                     } header: {
                         Text("Обновления")
                     }
+
                     Section {
                         Button(action: session.logout) {
                             HStack {
@@ -52,6 +57,7 @@ struct SettingsScreen: View {
                             }
                         }
                     }
+
                     Section {
                         HStack {
                             Text("Версия")
@@ -75,7 +81,11 @@ struct SettingsScreen: View {
     }
 }
 
+// MARK: - SettingsActionRow
+
 struct SettingsActionRow: View {
+    @EnvironmentObject var theme: AppTheme
+
     let icon: String
     let title: String
     let subtitle: String
