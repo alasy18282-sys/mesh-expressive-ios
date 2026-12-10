@@ -7,43 +7,42 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		8E952C01E6D9482CD1E8A538 /* MeshExpressiveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E110F23A6C67C2917393687C /* MeshExpressiveApp.swift */; };
-		A73D288AB29DA1431884886F /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18613E2B43C63B650406E441 /* AppTheme.swift */; };
-		5D34EBDFD490B707047A9865 /* AppShapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 486BC20D4F6904D2CC2A87FC /* AppShapes.swift */; };
-		2EDE97596DA98C57839C3AB0 /* MeshModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F92EA982EFB4C3C30CFBA51 /* MeshModels.swift */; };
-		E6C50C31C96567AFB202E653 /* MeshApiService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85F5DA54AE9BD1916712BCAF /* MeshApiService.swift */; };
-		7F9D954125B89436D90C34DD /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4443D7FDA1909F8B349269FE /* SessionManager.swift */; };
-		8EE8CF4EE1FA1A9FD7C655C3 /* AuthScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327B5A4CCF6FA3C757E348E9 /* AuthScreen.swift */; };
-		46A7CB0A3952866E127719BE /* DashboardScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E3A8BE5E78C3C3EA8BA38F1 /* DashboardScreen.swift */; };
-		CD41BA649F07C134C691AB14 /* MarksScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87983C73896C685C32510AF6 /* MarksScreen.swift */; };
-		1F61B6B0B0A8C8E74F346E96 /* ScheduleScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1BBD7CD0DCCE254235299D /* ScheduleScreen.swift */; };
-		6A7F9168E0179B25867BF7F4 /* HomeworkScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6982132BD4A07879579E2A3 /* HomeworkScreen.swift */; };
-		231668790E0E60A8694A7CAF /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 899E417C0192432C24B0B1C4 /* SettingsScreen.swift */; };
-		38EAED7113EEBBB71E0B0C27 /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F88C63B246FDE23B1216C4EC /* Info.plist */; };
+		B6F970373AD11B53F2B2CC7D /* MeshExpressiveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B4ED1E1B7A8CCA2E8CF792 /* MeshExpressiveApp.swift */; };
+		E1AC2FBD6F7504DF4F6A1E70 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0FC4C29A4E6E73ECDDB607 /* AppTheme.swift */; };
+		D984BFE3797B125FCC98C7C4 /* AppShapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97C1B00C7F34D92E25DD4323 /* AppShapes.swift */; };
+		6FBD475D5238A504367A0F69 /* MeshModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4FAB490AC900ACB8D3020B2 /* MeshModels.swift */; };
+		52723AD1DF9ECCC20CB4F3C4 /* MeshApiService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4787BEC498B5B3B0DC7E2179 /* MeshApiService.swift */; };
+		F4959BC8740F9F8CA51475D6 /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529562D19CB3CDC2CCEA333F /* SessionManager.swift */; };
+		B41E51F7D4615CF8931090F9 /* AuthScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 232BEA303A1C15EF6E4123A6 /* AuthScreen.swift */; };
+		53B85F86AE220C062411CCE1 /* DashboardScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FFB4C4CA1905E8BF057E0D2 /* DashboardScreen.swift */; };
+		40F0D849339E5546BDD48DFA /* MarksScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0857EA1DFD60289A788057DE /* MarksScreen.swift */; };
+		2A14F55BAE74C1EBECBEFA30 /* ScheduleScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F906CC8606A985CFF5CFE87 /* ScheduleScreen.swift */; };
+		8635BD150FEF94C04ADB0D8C /* HomeworkScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7729BAB30BFBCE83B565DD06 /* HomeworkScreen.swift */; };
+		2742B6DB650D117E59AC7EEA /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57317F9286FC138DB564EAAA /* SettingsScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		E110F23A6C67C2917393687C /* MeshExpressiveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshExpressiveApp.swift; sourceTree = "<group>"; };
-		18613E2B43C63B650406E441 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme/AppTheme.swift; sourceTree = "<group>"; };
-		486BC20D4F6904D2CC2A87FC /* AppShapes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme/AppShapes.swift; sourceTree = "<group>"; };
-		3F92EA982EFB4C3C30CFBA51 /* MeshModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/MeshModels.swift; sourceTree = "<group>"; };
-		85F5DA54AE9BD1916712BCAF /* MeshApiService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Network/MeshApiService.swift; sourceTree = "<group>"; };
-		4443D7FDA1909F8B349269FE /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage/SessionManager.swift; sourceTree = "<group>"; };
-		327B5A4CCF6FA3C757E348E9 /* AuthScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/AuthScreen.swift; sourceTree = "<group>"; };
-		8E3A8BE5E78C3C3EA8BA38F1 /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/DashboardScreen.swift; sourceTree = "<group>"; };
-		87983C73896C685C32510AF6 /* MarksScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/MarksScreen.swift; sourceTree = "<group>"; };
-		0D1BBD7CD0DCCE254235299D /* ScheduleScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/ScheduleScreen.swift; sourceTree = "<group>"; };
-		E6982132BD4A07879579E2A3 /* HomeworkScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/HomeworkScreen.swift; sourceTree = "<group>"; };
-		899E417C0192432C24B0B1C4 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/SettingsScreen.swift; sourceTree = "<group>"; };
-		F88C63B246FDE23B1216C4EC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		79437CAB9D62B82E700FF49D /* MeshExpressive.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeshExpressive.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		74B4ED1E1B7A8CCA2E8CF792 /* MeshExpressiveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshExpressiveApp.swift; sourceTree = "<group>"; };
+		3A0FC4C29A4E6E73ECDDB607 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme/AppTheme.swift; sourceTree = "<group>"; };
+		97C1B00C7F34D92E25DD4323 /* AppShapes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme/AppShapes.swift; sourceTree = "<group>"; };
+		F4FAB490AC900ACB8D3020B2 /* MeshModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/MeshModels.swift; sourceTree = "<group>"; };
+		4787BEC498B5B3B0DC7E2179 /* MeshApiService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Network/MeshApiService.swift; sourceTree = "<group>"; };
+		529562D19CB3CDC2CCEA333F /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage/SessionManager.swift; sourceTree = "<group>"; };
+		232BEA303A1C15EF6E4123A6 /* AuthScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/AuthScreen.swift; sourceTree = "<group>"; };
+		3FFB4C4CA1905E8BF057E0D2 /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/DashboardScreen.swift; sourceTree = "<group>"; };
+		0857EA1DFD60289A788057DE /* MarksScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/MarksScreen.swift; sourceTree = "<group>"; };
+		9F906CC8606A985CFF5CFE87 /* ScheduleScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/ScheduleScreen.swift; sourceTree = "<group>"; };
+		7729BAB30BFBCE83B565DD06 /* HomeworkScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/HomeworkScreen.swift; sourceTree = "<group>"; };
+		57317F9286FC138DB564EAAA /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screens/SettingsScreen.swift; sourceTree = "<group>"; };
+		D3B56B0668241C3135EA5904 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7B2DA69A3E9C98FF2DF95C46 /* MeshExpressive.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeshExpressive.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		DD1043A183A19D7F5CBD0F93 = {
+		C835A3A8CBA45ED3E30C2E0E = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -53,31 +52,30 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		02BAF588C25D5DF40AEB8561 = {
+		0F2921F9630A8D9215BA25D8 = {
 			isa = PBXGroup;
 			children = (
-				E110F23A6C67C2917393687C /* MeshExpressiveApp.swift */,
-				18613E2B43C63B650406E441 /* AppTheme.swift */,
-				486BC20D4F6904D2CC2A87FC /* AppShapes.swift */,
-				3F92EA982EFB4C3C30CFBA51 /* MeshModels.swift */,
-				85F5DA54AE9BD1916712BCAF /* MeshApiService.swift */,
-				4443D7FDA1909F8B349269FE /* SessionManager.swift */,
-				327B5A4CCF6FA3C757E348E9 /* AuthScreen.swift */,
-				8E3A8BE5E78C3C3EA8BA38F1 /* DashboardScreen.swift */,
-				87983C73896C685C32510AF6 /* MarksScreen.swift */,
-				0D1BBD7CD0DCCE254235299D /* ScheduleScreen.swift */,
-				E6982132BD4A07879579E2A3 /* HomeworkScreen.swift */,
-				899E417C0192432C24B0B1C4 /* SettingsScreen.swift */,
-				F88C63B246FDE23B1216C4EC /* Info.plist */,
-				79437CAB9D62B82E700FF49D /* MeshExpressive.app */,
+				74B4ED1E1B7A8CCA2E8CF792 /* MeshExpressiveApp.swift */,
+				3A0FC4C29A4E6E73ECDDB607 /* AppTheme.swift */,
+				97C1B00C7F34D92E25DD4323 /* AppShapes.swift */,
+				F4FAB490AC900ACB8D3020B2 /* MeshModels.swift */,
+				4787BEC498B5B3B0DC7E2179 /* MeshApiService.swift */,
+				529562D19CB3CDC2CCEA333F /* SessionManager.swift */,
+				232BEA303A1C15EF6E4123A6 /* AuthScreen.swift */,
+				3FFB4C4CA1905E8BF057E0D2 /* DashboardScreen.swift */,
+				0857EA1DFD60289A788057DE /* MarksScreen.swift */,
+				9F906CC8606A985CFF5CFE87 /* ScheduleScreen.swift */,
+				7729BAB30BFBCE83B565DD06 /* HomeworkScreen.swift */,
+				57317F9286FC138DB564EAAA /* SettingsScreen.swift */,
+				D3B56B0668241C3135EA5904 /* Info.plist */,
 			);
 			path = "";
 			sourceTree = "<group>";
 		};
-		10209759A8F460F84BECA322 = {
+		55461123FEC305C44C9394A0 = {
 			isa = PBXGroup;
 			children = (
-				79437CAB9D62B82E700FF49D /* MeshExpressive.app */,
+				7B2DA69A3E9C98FF2DF95C46 /* MeshExpressive.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -85,14 +83,14 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		676B23070A9E860A068B123F /* MeshExpressive */ = {
+		ADE0307019B02A6F4739DEB2 /* MeshExpressive */ = {
 			isa = PBXNativeTarget;
 			buildActionMask = 2147483647;
-			buildConfigurationList = 62D1E9F647E378EE1E4653C1 /* Build configuration list for PBXNativeTarget "MeshExpressive" */;
+			buildConfigurationList = F5F234B73580661028C23399 /* Build configuration list for PBXNativeTarget "MeshExpressive" */;
 			buildPhases = (
-				35D374D8096AF8F722F317D5 /* Sources */,
-				DD1043A183A19D7F5CBD0F93 /* Frameworks */,
-				E5F73E9CB1D7D9C768F5FDFC /* Resources */,
+				DB3C90195CD971D15EE3D94C /* Sources */,
+				C835A3A8CBA45ED3E30C2E0E /* Frameworks */,
+				68514E8FED0AA208FE9B9F2E /* Resources */,
 			);
 			buildRules = (
 			);
@@ -100,70 +98,69 @@
 			);
 			name = MeshExpressive;
 			productName = MeshExpressive;
-			productReference = 79437CAB9D62B82E700FF49D /* MeshExpressive.app */;
+			productReference = 7B2DA69A3E9C98FF2DF95C46 /* MeshExpressive.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		0D10F6E9508FBBB881771A5B = {
+		EE257C70195C9852E5BE2B25 = {
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1420;
 				LastUpgradeCheck = 1420;
 				TargetAttributes = {
-					676B23070A9E860A068B123F = {
+					ADE0307019B02A6F4739DEB2 = {
 						CreatedOnToolsVersion = 14.2;
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = 174F4E52953C510D5C944651 /* Build configuration list for PBXProject "MeshExpressive" */;
+			buildConfigurationList = E92CE26BEE43F07519D36C86 /* Build configuration list for PBXProject "MeshExpressive" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 			);
-			mainGroup = 02BAF588C25D5DF40AEB8561;
-			productRefGroup = 10209759A8F460F84BECA322;
+			mainGroup = 0F2921F9630A8D9215BA25D8;
+			productRefGroup = 55461123FEC305C44C9394A0;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				676B23070A9E860A068B123F /* MeshExpressive */,
+				ADE0307019B02A6F4739DEB2 /* MeshExpressive */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		E5F73E9CB1D7D9C768F5FDFC = {
+		68514E8FED0AA208FE9B9F2E = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				38EAED7113EEBBB71E0B0C27 /* Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		35D374D8096AF8F722F317D5 /* Sources */ = {
+		DB3C90195CD971D15EE3D94C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8E952C01E6D9482CD1E8A538 /* MeshExpressiveApp.swift in Sources */,
-				A73D288AB29DA1431884886F /* AppTheme.swift in Sources */,
-				5D34EBDFD490B707047A9865 /* AppShapes.swift in Sources */,
-				2EDE97596DA98C57839C3AB0 /* MeshModels.swift in Sources */,
-				E6C50C31C96567AFB202E653 /* MeshApiService.swift in Sources */,
-				7F9D954125B89436D90C34DD /* SessionManager.swift in Sources */,
-				8EE8CF4EE1FA1A9FD7C655C3 /* AuthScreen.swift in Sources */,
-				46A7CB0A3952866E127719BE /* DashboardScreen.swift in Sources */,
-				CD41BA649F07C134C691AB14 /* MarksScreen.swift in Sources */,
-				1F61B6B0B0A8C8E74F346E96 /* ScheduleScreen.swift in Sources */,
-				6A7F9168E0179B25867BF7F4 /* HomeworkScreen.swift in Sources */,
-				231668790E0E60A8694A7CAF /* SettingsScreen.swift in Sources */,
+				B6F970373AD11B53F2B2CC7D /* MeshExpressiveApp.swift in Sources */,
+				E1AC2FBD6F7504DF4F6A1E70 /* AppTheme.swift in Sources */,
+				D984BFE3797B125FCC98C7C4 /* AppShapes.swift in Sources */,
+				6FBD475D5238A504367A0F69 /* MeshModels.swift in Sources */,
+				52723AD1DF9ECCC20CB4F3C4 /* MeshApiService.swift in Sources */,
+				F4959BC8740F9F8CA51475D6 /* SessionManager.swift in Sources */,
+				B41E51F7D4615CF8931090F9 /* AuthScreen.swift in Sources */,
+				53B85F86AE220C062411CCE1 /* DashboardScreen.swift in Sources */,
+				40F0D849339E5546BDD48DFA /* MarksScreen.swift in Sources */,
+				2A14F55BAE74C1EBECBEFA30 /* ScheduleScreen.swift in Sources */,
+				8635BD150FEF94C04ADB0D8C /* HomeworkScreen.swift in Sources */,
+				2742B6DB650D117E59AC7EEA /* SettingsScreen.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -176,7 +173,7 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		71C87F28E946E329294F52C0 /* Debug */ = {
+		F2A750374E06119EB6C62A4D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
@@ -224,7 +221,7 @@
 			};
 			name = Debug;
 		};
-		5AA7F6C7EA845705D960A6BB /* Release */ = {
+		5B1D9A4CF2A47E8A67121AE1 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				COPY_PHASE_STRIP = YES;
@@ -272,25 +269,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		174F4E52953C510D5C944651 /* Build configuration list for PBXProject "MeshExpressive" */ = {
+		E92CE26BEE43F07519D36C86 /* Build configuration list for PBXProject "MeshExpressive" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				71C87F28E946E329294F52C0 /* Debug */,
-				5AA7F6C7EA845705D960A6BB /* Release */,
+				F2A750374E06119EB6C62A4D /* Debug */,
+				5B1D9A4CF2A47E8A67121AE1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		62D1E9F647E378EE1E4653C1 /* Build configuration list for PBXNativeTarget "MeshExpressive" */ = {
+		F5F234B73580661028C23399 /* Build configuration list for PBXNativeTarget "MeshExpressive" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				71C87F28E946E329294F52C0 /* Debug */,
-				5AA7F6C7EA845705D960A6BB /* Release */,
+				F2A750374E06119EB6C62A4D /* Debug */,
+				5B1D9A4CF2A47E8A67121AE1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 0D10F6E9508FBBB881771A5B;
+	rootObject = EE257C70195C9852E5BE2B25;
 }
