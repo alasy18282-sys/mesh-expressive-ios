@@ -15,9 +15,8 @@ jobs:
   build:
     runs-on: macos-latest
     timeout-minutes: 60
-
     steps:
-      - name: Checkout исходников
+      - name: Сборка исходников
         uses: actions/checkout@v4
 
       - name: Установка Xcode
@@ -37,7 +36,14 @@ jobs:
 
       - name: Сборка для симулятора (без подписи)
         run: |
-          xcodebuild             -project MeshExpressive.xcodeproj             -scheme MeshExpressive             -configuration Debug             -sdk iphonesimulator             -destination 'generic/platform=iOS Simulator'             -derivedDataPath build/DerivedData             build
+          xcodebuild \
+            -project MeshExpressive.xcodeproj \
+            -scheme MeshExpressive \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
+            build
 
       - name: Архивация .app
         run: |
@@ -62,10 +68,13 @@ jobs:
             RELEASE_TAG=${{ github.event.inputs.version || '2.9.7' }}
           fi
           RELEASE_NAME="MeshExpressive iOS ${RELEASE_TAG}"
-          gh release create "$RELEASE_TAG"             --title "$RELEASE_NAME"             --notes "Сборка iOS клиента Дневник МЭШ (mesh_expressive 2.9.7 порт).
+          gh release create "$RELEASE_TAG" \
+            --title "$RELEASE_NAME" \
+            --notes "Сборка iOS клиента Дневник МЭШ (mesh_expressive 2.9.7 порт).
 Bundle ID: ru.mesh.expressive.ios (не конфликтует с оригинальным МЭШ).
 Проверка обновлений отключена.
-Собрано на GitHub Actions macOS runner."             build/MeshExpressive.app.zip || true
+Собрано на GitHub Actions macOS runner." \
+            build/MeshExpressive.app.zip || true
 
       - name: Статус
         run: echo "Готово: MeshExpressive iOS собран. Артефакт: MeshExpressive.app.zip"
