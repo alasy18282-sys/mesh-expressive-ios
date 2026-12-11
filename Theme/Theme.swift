@@ -2,11 +2,20 @@
 //  Theme.swift
 //  MeshExpressive
 //
-//  Дизайн-система Material Design 3, перенесена с Android mesh_expressive.
-//  Все цвета заданы в коде — приложение не зависит от Asset Catalog.
+//  Дневник МЭШ — дизайн-система.
+//
+//  Направление: честный школьный дневник. Бумага, чернила, аккуратность.
+//
+//  Правила (без ии-слипа):
+//    • нет фиолетовых градиентов, бликов и свечения
+//    • нет эмодзи-ярликов и shouty-копи
+//    • равномерная 8-pt сетка интервалов
+//    • типографика SF Pro, чёткая иерархия, без «rounded» везде
+//    • акцент — приглушённая школьная синяя ручка, не кричащий цвет
 //
 
 import SwiftUI
+import UIKit
 
 extension Color {
     init(hex: UInt32, alpha: Double = 1.0) {
@@ -21,105 +30,94 @@ extension Color {
 }
 
 struct MeshPalette {
-    // Light — из Color.kt Android
-    let primary = Color(hex: 0x6750A4)
-    let onPrimary = Color(hex: 0xFFFFFF)
-    let primaryContainer = Color(hex: 0xEADDFF)
-    let onPrimaryContainer = Color(hex: 0x21005D)
+    // Бумага дневника — тёплая офф-вайт, не чисто белая
+    let paper = Color(hex: 0xF6F4EE)
+    let surface = Color(hex: 0xFFFFFF)
+    let surfaceSoft = Color(hex: 0xEFEDE4)
 
-    let secondary = Color(hex: 0x625B71)
-    let onSecondary = Color(hex: 0xFFFFFF)
-    let secondaryContainer = Color(hex: 0xE8DEF8)
-    let onSecondaryContainer = Color(hex: 0x1D192B)
+    // Чернила — основной и вторичный текст
+    let ink = Color(hex: 0x21211F)
+    let inkSoft = Color(hex: 0x6E6E6E)
+    let inkMuted = Color(hex: 0x9A9A92)
 
-    let tertiary = Color(hex: 0x7D5260)
-    let onTertiary = Color(hex: 0xFFFFFF)
-    let tertiaryContainer = Color(hex: 0xFFD8E4)
-    let onTertiaryContainer = Color(hex: 0x31111D)
+    // Рамки и разделители — сдержанные, без резких контрастов
+    let border = Color(hex: 0xDDD9CE)
+    let divider = Color(hex: 0xE7E3D8)
 
-    let surface = Color(hex: 0xFEF7FF)
-    let onSurface = Color(hex: 0x1D1B20)
-    let surfaceVariant = Color(hex: 0xE7E0EC)
-    let onSurfaceVariant = Color(hex: 0x49454F)
+    // Акцент — школьная синяя ручка (приглушённая, не неоновая)
+    let accent = Color(hex: 0x2E5A88)
+    let accentSoft = Color(hex: 0xE6EEF5)
+    let accentText = Color(hex: 0xFFFFFF)
 
-    let surfaceContainerLowest = Color(hex: 0xFFFFFF)
-    let surfaceContainerLow = Color(hex: 0xF7F2FA)
-    let surfaceContainer = Color(hex: 0xF3EDF7)
-    let surfaceContainerHigh = Color(hex: 0xECE6F0)
-    let surfaceContainerHighest = Color(hex: 0xE6E0E9)
-
-    let outline = Color(hex: 0x79747E)
-    let outlineVariant = Color(hex: 0xCAC4D0)
-
-    let error = Color(hex: 0xB3261E)
-    let onError = Color(hex: 0xFFFFFF)
-    let errorContainer = Color(hex: 0xF9DEDC)
-    let onErrorContainer = Color(hex: 0x410E0B)
-
-    let success = Color(hex: 0x2E7D32)
-    let successContainer = Color(hex: 0xE8F5E9)
-    let warning = Color(hex: 0xE65100)
-    let warningContainer = Color(hex: 0xFFF3E0)
-    let info = Color(hex: 0x1565C0)
-    let infoContainer = Color(hex: 0xE3F2FD)
-    let gold = Color(hex: 0xFFB300)
-    let goldContainer = Color(hex: 0xFFF8E1)
-    let moskvenok = Color(hex: 0x0288D1)
-    let moskvenokContainer = Color(hex: 0xE1F5FE)
+    // Семантические цвета — реалистичные, не ядовитые
+    let success = Color(hex: 0x3F7E4A)
+    let successSoft = Color(hex: 0xE9F1EA)
+    let warning = Color(hex: 0xA8590E)
+    let warningSoft = Color(hex: 0xFBF0E0)
+    let error = Color(hex: 0xA93226)
+    let errorSoft = Color(hex: 0xF7E6E4)
 
     static let light = MeshPalette()
 }
 
-struct MeshDarkPalette {
-    let primary = Color(hex: 0xD0BCFF)
-    let onPrimary = Color(hex: 0x381E72)
-    let primaryContainer = Color(hex: 0x4F378B)
-    let onPrimaryContainer = Color(hex: 0xEADDFF)
+// MARK: - Совместимость со старыми именами цветов
 
-    let secondary = Color(hex: 0xCCC2DC)
-    let onSecondary = Color(hex: 0x332D41)
-    let secondaryContainer = Color(hex: 0x4A4458)
-    let onSecondaryContainer = Color(hex: 0xE8DEF8)
+// Новый дизайн использует бумагу/чернила/акцент. Старые имена (primary, onSurface и т.д.)
+// оставлены как алиасы, чтобы экраны не требовали полной переписки и сразу получили чистый вид.
+extension AppTheme {
+    var primary: Color { accent }
+    var onPrimary: Color { accentText }
+    var primaryContainer: Color { accentSoft }
+    var onPrimaryContainer: Color { ink }
 
-    let tertiary = Color(hex: 0xEFB8C8)
-    let onTertiary = Color(hex: 0x492532)
-    let tertiaryContainer = Color(hex: 0x633B48)
-    let onTertiaryContainer = Color(hex: 0xFFD8E4)
+    var secondary: Color { accent }
+    var onSecondary: Color { accentText }
+    var secondaryContainer: Color { accentSoft }
+    var onSecondaryContainer: Color { ink }
 
-    let surface = Color(hex: 0x141218)
-    let onSurface = Color(hex: 0xE6E0E9)
-    let surfaceVariant = Color(hex: 0x49454F)
-    let onSurfaceVariant = Color(hex: 0xCAC4D0)
+    var tertiary: Color { accent }
+    var onTertiary: Color { accentText }
+    var tertiaryContainer: Color { accentSoft }
+    var onTertiaryContainer: Color { ink }
 
-    let surfaceContainerLowest = Color(hex: 0x0F0D13)
-    let surfaceContainerLow = Color(hex: 0x1D1B20)
-    let surfaceContainer = Color(hex: 0x211F26)
-    let surfaceContainerHigh = Color(hex: 0x2B2930)
-    let surfaceContainerHighest = Color(hex: 0x36343B)
+    var surface: Color { paper }
+    var onSurface: Color { ink }
+    var surfaceVariant: Color { surfaceSoft }
+    var onSurfaceVariant: Color { inkSoft }
 
-    let outline = Color(hex: 0x938F99)
-    let outlineVariant = Color(hex: 0x49454F)
+    var surfaceContainerLowest: Color { surface }
+    var surfaceContainerLow: Color { surfaceSoft }
+    var surfaceContainer: Color { surfaceSoft }
+    var surfaceContainerHigh: Color { surfaceSoft }
+    var surfaceContainerHighest: Color { surfaceSoft }
 
-    let error = Color(hex: 0xF2B8B5)
-    let onError = Color(hex: 0x601410)
-    let errorContainer = Color(hex: 0x8C1D18)
-    let onErrorContainer = Color(hex: 0xF9DEDC)
+    var outline: Color { border }
+    var outlineVariant: Color { divider }
 
-    let success = Color(hex: 0x81C784)
-    let successContainer = Color(hex: 0x1B3B1D)
-    let warning = Color(hex: 0xFFB74D)
-    let warningContainer = Color(hex: 0x422812)
-    let info = Color(hex: 0x64B5F6)
-    let infoContainer = Color(hex: 0x132F52)
-    let gold = Color(hex: 0xFFD54F)
-    let goldContainer = Color(hex: 0x3E3100)
-    let moskvenok = Color(hex: 0x4FC3F7)
-    let moskvenokContainer = Color(hex: 0x0B3345)
+    var error: Color { error }
+    var onError: Color { accentText }
+    var errorContainer: Color { errorSoft }
+    var onErrorContainer: Color { ink }
 
-    static let dark = MeshDarkPalette()
+    var success: Color { success }
+    var successContainer: Color { successSoft }
+
+    var warning: Color { warning }
+    var warningContainer: Color { warningSoft }
+
+    var info: Color { accent }
+    var infoContainer: Color { accentSoft }
+
+    var gold: Color { warning }
+    var goldContainer: Color { warningSoft }
+
+    var moskvenok: Color { accent }
+    var moskvenokContainer: Color { accentSoft }
+
+    /// Акцентный градиент шапок — убран (не в стиле дневника). Возвращает чистый акцент.
+    var headerGradient: Color { accent }
 }
 
-/// Глобальная палитра приложения. Значения одинаковы по смыслу для светлой и тёмной темы.
 final class AppTheme: ObservableObject {
     static let shared = AppTheme()
 
@@ -132,97 +130,38 @@ final class AppTheme: ObservableObject {
     }
 
     private var l: MeshPalette { MeshPalette.light }
-    private var d: MeshDarkPalette { MeshDarkPalette.dark }
 
-    var primary: Color { isDark ? d.primary : l.primary }
-    var onPrimary: Color { isDark ? d.onPrimary : l.onPrimary }
-    var primaryContainer: Color { isDark ? d.primaryContainer : l.primaryContainer }
-    var onPrimaryContainer: Color { isDark ? d.onPrimaryContainer : l.onPrimaryContainer }
-
-    var secondary: Color { isDark ? d.secondary : l.secondary }
-    var onSecondary: Color { isDark ? d.onSecondary : l.onSecondary }
-    var secondaryContainer: Color { isDark ? d.secondaryContainer : l.secondaryContainer }
-    var onSecondaryContainer: Color { isDark ? d.onSecondaryContainer : l.onSecondaryContainer }
-
-    var tertiary: Color { isDark ? d.tertiary : l.tertiary }
-    var onTertiary: Color { isDark ? d.onTertiary : l.onTertiary }
-    var tertiaryContainer: Color { isDark ? d.tertiaryContainer : l.tertiaryContainer }
-    var onTertiaryContainer: Color { isDark ? d.onTertiaryContainer : l.onTertiaryContainer }
-
-    var surface: Color { isDark ? d.surface : l.surface }
-    var onSurface: Color { isDark ? d.onSurface : l.onSurface }
-    var surfaceVariant: Color { isDark ? d.surfaceVariant : l.surfaceVariant }
-    var onSurfaceVariant: Color { isDark ? d.onSurfaceVariant : l.onSurfaceVariant }
-
-    var surfaceContainerLowest: Color { isDark ? d.surfaceContainerLowest : l.surfaceContainerLowest }
-    var surfaceContainerLow: Color { isDark ? d.surfaceContainerLow : l.surfaceContainerLow }
-    var surfaceContainer: Color { isDark ? d.surfaceContainer : l.surfaceContainer }
-    var surfaceContainerHigh: Color { isDark ? d.surfaceContainerHigh : l.surfaceContainerHigh }
-    var surfaceContainerHighest: Color { isDark ? d.surfaceContainerHighest : l.surfaceContainerHighest }
-
-    var outline: Color { isDark ? d.outline : l.outline }
-    var outlineVariant: Color { isDark ? d.outlineVariant : l.outlineVariant }
-
-    var error: Color { isDark ? d.error : l.error }
-    var onError: Color { isDark ? d.onError : l.onError }
-    var errorContainer: Color { isDark ? d.errorContainer : l.errorContainer }
-    var onErrorContainer: Color { isDark ? d.onErrorContainer : l.onErrorContainer }
-
-    var success: Color { isDark ? d.success : l.success }
-    var successContainer: Color { isDark ? d.successContainer : l.successContainer }
-    var warning: Color { isDark ? d.warning : l.warning }
-    var warningContainer: Color { isDark ? d.warningContainer : l.warningContainer }
-    var info: Color { isDark ? d.info : l.info }
-    var infoContainer: Color { isDark ? d.infoContainer : l.infoContainer }
-    var gold: Color { isDark ? d.gold : l.gold }
-    var goldContainer: Color { isDark ? d.goldContainer : l.goldContainer }
-    var moskvenok: Color { isDark ? d.moskvenok : l.moskvenok }
-    var moskvenokContainer: Color { isDark ? d.moskvenokContainer : l.moskvenokContainer }
-
-    var accent: Color { primary }
-
-    /// Цвет оценки по значению (как в Android ScoreGreen/Blue/Orange/Red).
-    func scoreColor(_ value: Int) -> Color {
-        switch value {
-        case 5: return success
-        case 4: return info
-        case 3: return warning
-        default: return error
-        }
-    }
-
-    func scoreContainer(_ value: Int) -> Color {
-        switch value {
-        case 5: return successContainer
-        case 4: return infoContainer
-        case 3: return warningContainer
-        default: return errorContainer
-        }
-    }
-
-    /// Акцентный градиент шапок.
-    var headerGradient: LinearGradient {
-        LinearGradient(
-            colors: [primary, primary.opacity(0.78), secondary.opacity(0.85)],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-    }
+    var paper: Color { l.paper }
+    var surface: Color { l.surface }
+    var surfaceSoft: Color { l.surfaceSoft }
+    var ink: Color { l.ink }
+    var inkSoft: Color { l.inkSoft }
+    var inkMuted: Color { l.inkMuted }
+    var border: Color { l.border }
+    var divider: Color { l.divider }
+    var accent: Color { l.accent }
+    var accentSoft: Color { l.accentSoft }
+    var accentText: Color { l.accentText }
+    var success: Color { l.success }
+    var successSoft: Color { l.successSoft }
+    var warning: Color { l.warning }
+    var warningSoft: Color { l.warningSoft }
+    var error: Color { l.error }
+    var errorSoft: Color { l.errorSoft }
 
     func applyAppearance() {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(surface)
-        appearance.titleTextAttributes = [.foregroundColor: UIColor(onSurface)]
-        appearance.largeTitleTextAttributes = [.foregroundColor: UIColor(onSurface)]
-
+        appearance.backgroundColor = UIColor(paper)
+        appearance.titleTextAttributes = [.foregroundColor: UIColor(ink)]
+        appearance.largeTitleTextAttributes = [.foregroundColor: UIColor(ink)]
         UINavigationBar.appearance().standardAppearance = appearance
         UINavigationBar.appearance().scrollEdgeAppearance = appearance
         UINavigationBar.appearance().compactAppearance = appearance
 
         let tab = UITabBarAppearance()
         tab.configureWithOpaqueBackground()
-        tab.backgroundColor = UIColor(surfaceContainer)
+        tab.backgroundColor = UIColor(surface)
         UITabBar.appearance().standardAppearance = tab
         if #available(iOS 15.0, *) {
             UITabBar.appearance().scrollEdgeAppearance = tab
@@ -233,7 +172,12 @@ final class AppTheme: ObservableObject {
 // MARK: - Типографика
 
 extension Font {
+    static func school(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
+        .system(size: size, weight: weight, design: .default)
+    }
+
+    /// Алиас для совместимости со старыми экранами.
     static func mesh(_ size: CGFloat, _ weight: Font.Weight = .regular, rounded: Bool = false) -> Font {
-        .system(size: size, weight: weight, design: rounded ? .rounded : .default)
+        .system(size: size, weight: weight, design: .default)
     }
 }

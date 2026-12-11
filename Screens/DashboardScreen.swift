@@ -195,7 +195,6 @@ struct DashboardScreen: View {
                 }
             }
         }
-        .shadow(color: theme.primary.opacity(0.10), radius: 16, x: 0, y: 8)
     }
 
     // MARK: - Статистика

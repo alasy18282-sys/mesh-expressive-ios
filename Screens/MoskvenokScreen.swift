@@ -125,6 +125,5 @@ struct MoskvenokScreen: View {
                 .frame(width: 130, height: 130)
                 .offset(x: 34, y: 34)
         }
-        .shadow(color: theme.moskvenok.opacity(0.35), radius: 18, x: 0, y: 10)
     }
 }

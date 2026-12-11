@@ -2,15 +2,22 @@
 //  Components.swift
 //  MeshExpressive
 //
-//  Переиспользуемые компоненты Material Design 3.
+//  Переиспользуемые компоненты.
+//
+//  Правила:
+//    • нет градиентов, бликов, свечений, больших теней
+//    • карточки — белая бумага с тонкой рамкой, скругление 14
+//    • кнопки — сплошная или обводка акцентом, без теней
+//    • интервалы по 8-pt сетке
+//    • иконки — только SF Symbols, без эмодзи
 //
 
 import SwiftUI
 
-// MARK: - Формы
+// MARK: - Формы (обратная совместимость)
 
 struct ExpressiveCardShape: Shape {
-    var radius: CGFloat = 24
+    var radius: CGFloat = 14
     func path(in rect: CGRect) -> Path {
         RoundedRectangle(cornerRadius: radius, style: .continuous).path(in: rect)
     }
@@ -24,21 +31,25 @@ struct PillShape: Shape {
 
 struct SmallPillShape: Shape {
     func path(in rect: CGRect) -> Path {
-        RoundedRectangle(cornerRadius: 12, style: .continuous).path(in: rect)
+        RoundedRectangle(cornerRadius: 10, style: .continuous).path(in: rect)
     }
 }
 
-// MARK: - Карточки
+// MARK: - Карточка
 
 struct MeshCard<Content: View>: View {
-    @EnvironmentObject var theme: AppTheme
-    var padding: CGFloat
-    var background: Color?
-    let content: Content
+    var padding: CGFloat = 16
+    var background: Color? = nil
+    var borderColor: Color? = nil
+    @ViewBuilder let content: Content
 
-    init(padding: CGFloat = 16, background: Color? = nil, @ViewBuilder content: () -> Content) {
+    init(padding: CGFloat = 16,
+         background: Color? = nil,
+         borderColor: Color? = nil,
+         @ViewBuilder content: () -> Content) {
         self.padding = padding
         self.background = background
+        self.borderColor = borderColor
         self.content = content()
     }
 
@@ -46,50 +57,21 @@ struct MeshCard<Content: View>: View {
         content
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(background ?? theme.surfaceContainer)
-            .clipShape(ExpressiveCardShape(radius: 24))
-    }
-}
-
-struct SectionHeader: View {
-    @EnvironmentObject var theme: AppTheme
-    let title: String
-    var subtitle: String? = nil
-    var actionTitle: String? = nil
-    var action: (() -> Void)? = nil
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.mesh(20, .bold, rounded: true))
-                    .foregroundColor(theme.onSurface)
-                if let subtitle = subtitle {
-                    Text(subtitle)
-                        .font(.mesh(13))
-                        .foregroundColor(theme.onSurfaceVariant)
-                }
-            }
-            Spacer()
-            if let actionTitle = actionTitle, let action = action {
-                Button(action: action) {
-                    Text(actionTitle)
-                        .font(.mesh(14, .semibold))
-                        .foregroundColor(theme.primary)
-                }
-            }
-        }
+            .background(background ?? Color.white)
+            .overlay(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .stroke(borderColor ?? Color(hex: 0xDDD9CE), lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
 
 // MARK: - Кнопки
 
 struct FilledButton: View {
-    @EnvironmentObject var theme: AppTheme
     let title: String
     var icon: String? = nil
     var isLoading: Bool = false
-    var enabled: Bool = true
     let action: () -> Void
 
     var body: some View {
@@ -97,28 +79,27 @@ struct FilledButton: View {
             HStack(spacing: 10) {
                 if isLoading {
                     ProgressView()
-                        .progressViewStyle(CircularProgressViewStyle(tint: theme.onPrimary))
+                        .progressViewStyle(CircularProgressViewStyle(tint: Color.white))
+                        .scaleEffect(0.85)
                 } else if let icon = icon {
                     Image(systemName: icon)
-                        .font(.mesh(17, .semibold))
+                        .font(.school(17, .semibold))
                 }
-                Text(isLoading ? "Подождите..." : title)
-                    .font(.mesh(17, .semibold, rounded: true))
+                Text(isLoading ? "Подождите…" : title)
+                    .font(.school(17, .semibold))
             }
-            .foregroundColor(theme.onPrimary)
+            .foregroundColor(Color.white)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 16)
-            .background(enabled ? theme.primary : theme.onSurfaceVariant.opacity(0.35))
-            .clipShape(PillShape())
-            .shadow(color: enabled ? theme.primary.opacity(0.28) : .clear, radius: 12, x: 0, y: 6)
+            .padding(.vertical, 14)
+            .background(Color(hex: 0x2E5A88))
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(.plain)
-        .disabled(!enabled || isLoading)
+        .disabled(isLoading)
     }
 }
 
 struct OutlinedButton: View {
-    @EnvironmentObject var theme: AppTheme
     let title: String
     var icon: String? = nil
     let action: () -> Void
@@ -128,49 +109,43 @@ struct OutlinedButton: View {
             HStack(spacing: 10) {
                 if let icon = icon {
                     Image(systemName: icon)
-                        .font(.mesh(16, .semibold))
+                        .font(.school(16, .semibold))
                 }
                 Text(title)
-                    .font(.mesh(16, .semibold, rounded: true))
+                    .font(.school(16, .semibold))
             }
-            .foregroundColor(theme.primary)
+            .foregroundColor(Color(hex: 0x2E5A88))
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
-            .background(theme.surfaceContainerLowest)
             .overlay(
-                RoundedRectangle(cornerRadius: 26, style: .continuous)
-                    .stroke(theme.outlineVariant, lineWidth: 1)
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(Color(hex: 0x2E5A88), lineWidth: 1)
             )
-            .clipShape(PillShape())
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(.plain)
     }
 }
 
-struct IconCircleButton: View {
-    @EnvironmentObject var theme: AppTheme
-    let icon: String
-    var tint: Color? = nil
-    var size: CGFloat = 44
+struct TextButton: View {
+    let title: String
+    var color: Color? = nil
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: icon)
-                .font(.mesh(size * 0.42, .semibold))
-                .foregroundColor(tint ?? theme.onPrimaryContainer)
-                .frame(width: size, height: size)
-                .background(theme.primaryContainer.opacity(0.9))
-                .clipShape(Circle())
+            Text(title)
+                .font(.school(14, .semibold))
+                .foregroundColor(color ?? Color(hex: 0x6E6E6E))
+                .padding(.vertical, 6)
         }
         .buttonStyle(.plain)
     }
 }
 
-// MARK: - Чипы и бейджи
+// MARK: - Чипы
 
 struct MeshChip: View {
-    @EnvironmentObject var theme: AppTheme
     let title: String
     var icon: String? = nil
     var selected: Bool = false
@@ -182,57 +157,29 @@ struct MeshChip: View {
             HStack(spacing: 6) {
                 if let icon = icon {
                     Image(systemName: icon)
-                        .font(.mesh(12, .semibold))
+                        .font(.school(12, .semibold))
                 }
                 Text(title)
-                    .font(.mesh(14, .medium))
+                    .font(.school(13, .medium))
                     .lineLimit(1)
             }
-            .foregroundColor(selected ? theme.onPrimary : (tint ?? theme.onSurfaceVariant))
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .background(selected ? (tint ?? theme.primary) : theme.surfaceContainerHigh)
-            .clipShape(PillShape())
+            .foregroundColor(selected ? Color.white : Color(hex: 0x6E6E6E))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(selected ? (tint ?? Color(hex: 0x2E5A88)) : Color.white)
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(selected ? Color.clear : Color(hex: 0xDDD9CE), lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         }
         .buttonStyle(.plain)
     }
 }
 
-struct ScoreBadge: View {
-    @EnvironmentObject var theme: AppTheme
-    let value: Int
-    var size: CGFloat = 40
-
-    var body: some View {
-        Text("\(value)")
-            .font(.mesh(size * 0.5, .bold, rounded: true))
-            .foregroundColor(theme.scoreColor(value))
-            .frame(width: size, height: size)
-            .background(theme.scoreContainer(value))
-            .clipShape(RoundedRectangle(cornerRadius: size * 0.32, style: .continuous))
-    }
-}
-
-struct CountBadge: View {
-    @EnvironmentObject var theme: AppTheme
-    let text: String
-    var color: Color? = nil
-
-    var body: some View {
-        Text(text)
-            .font(.mesh(12, .bold))
-            .foregroundColor(color ?? theme.onPrimary)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
-            .background(color == nil ? theme.error : theme.errorContainer.opacity(0.5))
-            .clipShape(PillShape())
-    }
-}
-
-// MARK: - Статистика
+// MARK: - Плитки
 
 struct StatTile: View {
-    @EnvironmentObject var theme: AppTheme
     let icon: String
     let value: String
     let caption: String
@@ -241,61 +188,63 @@ struct StatTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Image(systemName: icon)
-                .font(.mesh(18, .semibold))
-                .foregroundColor(tint ?? theme.primary)
+                .font(.school(17, .semibold))
+                .foregroundColor(tint ?? Color(hex: 0x2E5A88))
                 .frame(width: 36, height: 36)
-                .background((tint ?? theme.primary).opacity(0.14))
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .background((tint ?? Color(hex: 0x2E5A88)).opacity(0.10))
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             Text(value)
-                .font(.mesh(24, .bold, rounded: true))
-                .foregroundColor(theme.onSurface)
+                .font(.school(21, .bold))
+                .foregroundColor(Color(hex: 0x21211F))
             Text(caption)
-                .font(.mesh(12))
-                .foregroundColor(theme.onSurfaceVariant)
+                .font(.school(12))
+                .foregroundColor(Color(hex: 0x6E6E6E))
                 .lineLimit(2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(theme.surfaceContainerLow)
-        .clipShape(ExpressiveCardShape(radius: 20))
+        .background(Color(hex: 0xEFEDE4))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(Color(hex: 0xDDD9CE), lineWidth: 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
 
 struct ProgressRow: View {
-    @EnvironmentObject var theme: AppTheme
     let title: String
     let value: Double
     var caption: String? = nil
     var tint: Color? = nil
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(title)
-                    .font(.mesh(14, .medium))
-                    .foregroundColor(theme.onSurface)
+                    .font(.school(13, .medium))
+                    .foregroundColor(Color(hex: 0x21211F))
                 Spacer()
                 Text(caption ?? "\(Int(value * 100))%")
-                    .font(.mesh(13, .semibold))
-                    .foregroundColor(tint ?? theme.primary)
+                    .font(.school(13, .semibold))
+                    .foregroundColor(tint ?? Color(hex: 0x2E5A88))
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(theme.surfaceContainerHighest)
+                    Capsule().fill(Color(hex: 0xE7E3D8))
                     Capsule()
-                        .fill(tint ?? theme.primary)
+                        .fill(tint ?? Color(hex: 0x2E5A88))
                         .frame(width: max(4, geo.size.width * CGFloat(min(max(value, 0), 1))))
                 }
             }
-            .frame(height: 8)
+            .frame(height: 7)
         }
     }
 }
 
-// MARK: - Строки списков
+// MARK: - Строки списка
 
 struct ListRow: View {
-    @EnvironmentObject var theme: AppTheme
     let icon: String
     let title: String
     var subtitle: String? = nil
@@ -318,21 +267,21 @@ struct ListRow: View {
     private var content: some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
-                .font(.mesh(17, .semibold))
-                .foregroundColor(tint ?? theme.primary)
+                .font(.school(17, .semibold))
+                .foregroundColor(tint ?? Color(hex: 0x2E5A88))
                 .frame(width: 42, height: 42)
-                .background((tint ?? theme.primary).opacity(0.13))
-                .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                .background((tint ?? Color(hex: 0x2E5A88)).opacity(0.10))
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.mesh(15, .semibold))
-                    .foregroundColor(theme.onSurface)
+                    .font(.school(15, .semibold))
+                    .foregroundColor(Color(hex: 0x21211F))
                     .multilineTextAlignment(.leading)
                 if let subtitle = subtitle {
                     Text(subtitle)
-                        .font(.mesh(12))
-                        .foregroundColor(theme.onSurfaceVariant)
+                        .font(.school(12))
+                        .foregroundColor(Color(hex: 0x6E6E6E))
                         .lineLimit(1)
                 }
             }
@@ -341,22 +290,56 @@ struct ListRow: View {
 
             if let trailing = trailing {
                 Text(trailing)
-                    .font(.mesh(13, .semibold))
-                    .foregroundColor(theme.onSurfaceVariant)
+                    .font(.school(13, .semibold))
+                    .foregroundColor(Color(hex: 0x6E6E6E))
             }
             if showChevron {
                 Image(systemName: "chevron.right")
-                    .font(.mesh(13, .semibold))
-                    .foregroundColor(theme.outline)
+                    .font(.school(13, .semibold))
+                    .foregroundColor(Color(hex: 0x9A9A92))
             }
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, 12)
         .contentShape(Rectangle())
     }
 }
 
+// MARK: - Заголовок раздела
+
+struct SectionHeader: View {
+    let title: String
+    var subtitle: String? = nil
+    var actionTitle: String? = nil
+    var action: (() -> Void)? = nil
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.school(19, .bold))
+                    .foregroundColor(Color(hex: 0x21211F))
+                if let subtitle = subtitle {
+                    Text(subtitle)
+                        .font(.school(13))
+                        .foregroundColor(Color(hex: 0x6E6E6E))
+                }
+            }
+            Spacer()
+            if let actionTitle = actionTitle, let action = action {
+                Button(action: action) {
+                    Text(actionTitle)
+                        .font(.school(13, .semibold))
+                        .foregroundColor(Color(hex: 0x2E5A88))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+}
+
+// MARK: - Пустое состояние
+
 struct EmptyStateView: View {
-    @EnvironmentObject var theme: AppTheme
     let icon: String
     let title: String
     let message: String
@@ -364,34 +347,37 @@ struct EmptyStateView: View {
     var body: some View {
         VStack(spacing: 12) {
             Image(systemName: icon)
-                .font(.mesh(44))
-                .foregroundColor(theme.primary.opacity(0.55))
+                .font(.school(44))
+                .foregroundColor(Color(hex: 0x9A9A92))
             Text(title)
-                .font(.mesh(17, .semibold, rounded: true))
-                .foregroundColor(theme.onSurface)
+                .font(.school(17, .semibold))
+                .foregroundColor(Color(hex: 0x21211F))
             Text(message)
-                .font(.mesh(13))
-                .foregroundColor(theme.onSurfaceVariant)
+                .font(.school(13))
+                .foregroundColor(Color(hex: 0x6E6E6E))
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 36)
         .padding(.horizontal, 24)
-        .background(theme.surfaceContainerLow)
-        .clipShape(ExpressiveCardShape(radius: 24))
+        .background(Color(hex: 0xEFEDE4))
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .stroke(Color(hex: 0xDDD9CE), lineWidth: 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 
 // MARK: - Шапка экрана
 
 struct ScreenScaffold<Content: View>: View {
-    @EnvironmentObject var theme: AppTheme
     let title: String
-    var subtitle: String?
-    var showBack: Bool
-    var trailing: AnyView?
+    var subtitle: String? = nil
+    var showBack: Bool = false
+    var trailing: AnyView? = nil
     @Environment(\.presentationMode) var presentationMode
-    let content: Content
+    @ViewBuilder let content: Content
 
     init(title: String,
          subtitle: String? = nil,
@@ -407,25 +393,35 @@ struct ScreenScaffold<Content: View>: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            theme.surface.ignoresSafeArea()
+            Color(hex: 0xF6F4EE).ignoresSafeArea()
 
             VStack(spacing: 0) {
                 HStack(alignment: .center, spacing: 12) {
                     if showBack {
-                        IconCircleButton(icon: "chevron.left", size: 40) {
-                            presentationMode.wrappedValue.dismiss()
+                        Button(action: { presentationMode.wrappedValue.dismiss() }) {
+                            Image(systemName: "chevron.left")
+                                .font(.school(17, .semibold))
+                                .foregroundColor(Color(hex: 0x21211F))
+                                .frame(width: 44, height: 44)
+                                .background(Color.white)
+                                .clipShape(Circle())
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                        .stroke(Color(hex: 0xDDD9CE), lineWidth: 1)
+                                )
                         }
+                        .buttonStyle(.plain)
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title)
-                            .font(.mesh(26, .bold, rounded: true))
-                            .foregroundColor(theme.onSurface)
+                            .font(.school(24, .bold))
+                            .foregroundColor(Color(hex: 0x21211F))
                             .lineLimit(1)
-                            .minimumScaleFactor(0.7)
+                            .minimumScaleFactor(0.75)
                         if let subtitle = subtitle {
                             Text(subtitle)
-                                .font(.mesh(13))
-                                .foregroundColor(theme.onSurfaceVariant)
+                                .font(.school(13))
+                                .foregroundColor(Color(hex: 0x6E6E6E))
                                 .lineLimit(1)
                         }
                     }
@@ -435,15 +431,15 @@ struct ScreenScaffold<Content: View>: View {
                     }
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .padding(.bottom, 12)
+                .padding(.top, 14)
+                .padding(.bottom, 14)
 
                 ScrollView(showsIndicators: false) {
-                    VStack(spacing: 18) {
+                    VStack(spacing: 16) {
                         content
                     }
                     .padding(.horizontal, 16)
-                    .padding(.bottom, 32)
+                    .padding(.bottom, 24)
                 }
             }
         }
@@ -453,31 +449,28 @@ struct ScreenScaffold<Content: View>: View {
 // MARK: - Прочее
 
 struct DividerLine: View {
-    @EnvironmentObject var theme: AppTheme
     var body: some View {
         Rectangle()
-            .fill(theme.outlineVariant.opacity(0.5))
+            .fill(Color(hex: 0xE7E3D8))
             .frame(height: 1)
     }
 }
 
 struct AvatarView: View {
-    @EnvironmentObject var theme: AppTheme
     let initials: String
-    var size: CGFloat = 46
+    var size: CGFloat = 44
 
     var body: some View {
         Text(initials)
-            .font(.mesh(size * 0.36, .bold, rounded: true))
-            .foregroundColor(theme.onPrimary)
+            .font(.school(size * 0.38, .bold))
+            .foregroundColor(Color.white)
             .frame(width: size, height: size)
-            .background(theme.primary)
+            .background(Color(hex: 0x2E5A88))
             .clipShape(Circle())
     }
 }
 
 struct ToggleRow: View {
-    @EnvironmentObject var theme: AppTheme
     let icon: String
     let title: String
     var subtitle: String? = nil
@@ -486,27 +479,27 @@ struct ToggleRow: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
-                .font(.mesh(17, .semibold))
-                .foregroundColor(theme.primary)
+                .font(.school(17, .semibold))
+                .foregroundColor(Color(hex: 0x2E5A88))
                 .frame(width: 42, height: 42)
-                .background(theme.primary.opacity(0.13))
-                .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                .background(Color(hex: 0x2E5A88).opacity(0.10))
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.mesh(15, .semibold))
-                    .foregroundColor(theme.onSurface)
+                    .font(.school(15, .semibold))
+                    .foregroundColor(Color(hex: 0x21211F))
                 if let subtitle = subtitle {
                     Text(subtitle)
-                        .font(.mesh(12))
-                        .foregroundColor(theme.onSurfaceVariant)
+                        .font(.school(12))
+                        .foregroundColor(Color(hex: 0x6E6E6E))
                 }
             }
             Spacer()
             Toggle("", isOn: $isOn)
                 .labelsHidden()
-                .toggleStyle(SwitchToggleStyle(tint: theme.primary))
+                .toggleStyle(SwitchToggleStyle(tint: Color(hex: 0x2E5A88)))
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, 10)
     }
 }
 
@@ -514,14 +507,61 @@ struct ToggleRow: View {
 struct IconTile: View {
     let icon: String
     let tint: Color
-    var size: CGFloat = 46
+    var size: CGFloat = 44
 
     var body: some View {
         Image(systemName: icon)
-            .font(.mesh(size * 0.4, .semibold))
+            .font(.school(size * 0.42, .semibold))
             .foregroundColor(tint)
             .frame(width: size, height: size)
-            .background(tint.opacity(0.14))
-            .clipShape(RoundedRectangle(cornerRadius: size * 0.32, style: .continuous))
+            .background(tint.opacity(0.10))
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
+    }
+}
+
+struct ScoreBadge: View {
+    let value: Int
+    var size: CGFloat = 36
+
+    var body: some View {
+        Text("\(value)")
+            .font(.school(size * 0.5, .bold))
+            .foregroundColor(scoreColor(value))
+            .frame(width: size, height: size)
+            .background(scoreContainer(value))
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+    }
+
+    private func scoreColor(_ value: Int) -> Color {
+        switch value {
+        case 5: return Color(hex: 0x3F7E4A)
+        case 4: return Color(hex: 0x2E5A88)
+        case 3: return Color(hex: 0xA8590E)
+        default: return Color(hex: 0xA93226)
+        }
+    }
+
+    private func scoreContainer(_ value: Int) -> Color {
+        switch value {
+        case 5: return Color(hex: 0xE9F1EA)
+        case 4: return Color(hex: 0xE6EEF5)
+        case 3: return Color(hex: 0xFBF0E0)
+        default: return Color(hex: 0xF7E6E4)
+        }
+    }
+}
+
+struct CountBadge: View {
+    let text: String
+    var color: Color? = nil
+
+    var body: some View {
+        Text(text)
+            .font(.school(12, .bold))
+            .foregroundColor(color ?? Color.white)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(color ?? Color(hex: 0xA93226))
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
     }
 }

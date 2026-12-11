@@ -217,7 +217,6 @@ struct AuthScreen: View {
         .padding(20)
         .background(theme.surfaceContainerLowest)
         .clipShape(ExpressiveCardShape(radius: 28))
-        .shadow(color: Color.black.opacity(theme.isDark ? 0.35 : 0.10), radius: 18, x: 0, y: 8)
     }
 
     private func inputField(icon: String, placeholder: String, text: Binding<String>, isSecure: Bool) -> some View {

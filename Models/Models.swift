@@ -494,10 +494,18 @@ enum DemoData {
 
     static func tint(_ index: Int, _ theme: AppTheme) -> Color {
         let palette: [Color] = [
-            theme.primary, theme.info, theme.tertiary, theme.success,
-            Color(hex: 0x00897B), Color(hex: 0x8E24AA), theme.warning,
-            Color(hex: 0x5E35B1), theme.moskvenok, Color(hex: 0x3949AB),
-            Color(hex: 0xD81B60), Color(hex: 0x6D4C41)
+            theme.accent,      // 0 школьная синяя
+            theme.success,     // 1 зелёная
+            theme.warning,     // 2 янтарная
+            theme.error,       // 3 красная
+            Color(hex: 0x3E7C6B),  // 4 приглушённая бирюза
+            Color(hex: 0x5B6AA8),  // 5 приглушённый индиго
+            theme.moskvenok, // 6 синяя
+            Color(hex: 0x8E6B7A),  // 7 приглушённая розовая
+            Color(hex: 0x7A845E),  // 8 приглушённая оливковая
+            Color(hex: 0x4A90A4),  // 9 приглушённый голубой
+            Color(hex: 0x9C7A5E),  // 10 приглушённый коричневый
+            Color(hex: 0x8A7A9C)   // 11 приглушённый лавандовый (не неоновый)
         ]
         return palette[abs(index) % palette.count]
     }
