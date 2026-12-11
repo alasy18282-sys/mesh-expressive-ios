@@ -232,8 +232,10 @@ struct ProgressRow: View {
     let title: String
     let value: Double
     var caption: String? = nil
+    var tint: Color? = nil
 
     var body: some View {
+        let rowTint = tint ?? Color(hex: 0x8742EE)
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text(title)
@@ -242,13 +244,13 @@ struct ProgressRow: View {
                 Spacer()
                 Text(caption ?? "\(Int(value * 100))%")
                     .font(.vk(13, .semibold))
-                    .foregroundColor(Color(hex: 0x8742EE))
+                    .foregroundColor(rowTint)
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color(hex: 0xDFDEE0))
                     Capsule()
-                        .fill(Color(hex: 0x8742EE))
+                        .fill(rowTint)
                         .frame(width: max(4, geo.size.width * CGFloat(min(max(value, 0), 1))))
                 }
             }
@@ -264,6 +266,7 @@ struct ListRow: View {
     let title: String
     var subtitle: String? = nil
     var trailing: String? = nil
+    var tint: Color? = nil
     var showChevron: Bool = true
     var action: (() -> Void)? = nil
 
@@ -279,12 +282,13 @@ struct ListRow: View {
     }
 
     private var content: some View {
+        let rowTint = tint ?? Color(hex: 0x8742EE)
         HStack(spacing: 14) {
             Image(systemName: icon)
                 .font(.vk(17, .semibold))
-                .foregroundColor(Color(hex: 0x8742EE))
+                .foregroundColor(rowTint)
                 .frame(width: 42, height: 42)
-                .background(Color(hex: 0x8742EE).opacity(0.06))
+                .background(rowTint.opacity(0.06))
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
 
             VStack(alignment: .leading, spacing: 3) {
