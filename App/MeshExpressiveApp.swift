@@ -2,9 +2,8 @@
 //  MeshExpressiveApp.swift
 //  MeshExpressive
 //
-//  iOS-порт «Дневник МЭШ» (mesh_expressive 2.9.7).
-//  Дизайн — Material Design 3 из Android-источника.
-//  Проверка обновлений отключена.
+//  iOS-порт «Дневник МЭШ». Дизайн: Сферум + Liquid Glass.
+//  Вход — простой переход на school.mos.ru.
 //
 
 import SwiftUI
@@ -44,7 +43,7 @@ struct RootView: View {
     }
 }
 
-// MARK: - Основная навигация
+// MARK: - Основная навигация (5 вкладок + хаб «Ещё»)
 
 enum MainTab: Int, CaseIterable, Identifiable {
     case dashboard

@@ -4,17 +4,18 @@
 //
 //  Переиспользуемые компоненты.
 //
-//  Правила:
-//    • нет градиентов, бликов, свечений, больших теней
-//    • карточки — белая бумага с тонкой рамкой, скругление 14
-//    • кнопки — сплошная или обводка акцентом, без теней
-//    • интервалы по 8-pt сетке
-//    • иконки — только SF Symbols, без эмодзи
+//  Правила (Сферум + Liquid Glass):
+//    • капсульные кнопки (округление 9999px), высота ~56px
+//    • фон кнопки rgba(135, 66, 238, 0.05), текст фиолетовый
+//    • глубина через прозрачность и цвет — БЕЗ теней
+//    • карточки — матовое стекло, острые углы (rounded.none)
+//    • нет градиентов, бликов, свечений, эмодзи
+//    • интервалы по 4px сетке
 //
 
 import SwiftUI
 
-// MARK: - Формы (обратная совместимость)
+// MARK: - Формы (совместимость со старыми экранами)
 
 struct ExpressiveCardShape: Shape {
     var radius: CGFloat = 14
@@ -35,38 +36,7 @@ struct SmallPillShape: Shape {
     }
 }
 
-// MARK: - Карточка
-
-struct MeshCard<Content: View>: View {
-    var padding: CGFloat = 16
-    var background: Color? = nil
-    var borderColor: Color? = nil
-    @ViewBuilder let content: Content
-
-    init(padding: CGFloat = 16,
-         background: Color? = nil,
-         borderColor: Color? = nil,
-         @ViewBuilder content: () -> Content) {
-        self.padding = padding
-        self.background = background
-        self.borderColor = borderColor
-        self.content = content()
-    }
-
-    var body: some View {
-        content
-            .padding(padding)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(background ?? Color.white)
-            .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .stroke(borderColor ?? Color(hex: 0xDDD9CE), lineWidth: 1)
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-    }
-}
-
-// MARK: - Кнопки
+// MARK: - Капсульная кнопка (основная)
 
 struct FilledButton: View {
     let title: String
@@ -79,25 +49,27 @@ struct FilledButton: View {
             HStack(spacing: 10) {
                 if isLoading {
                     ProgressView()
-                        .progressViewStyle(CircularProgressViewStyle(tint: Color.white))
+                        .progressViewStyle(CircularProgressViewStyle(tint: Color(hex: 0x8742EE)))
                         .scaleEffect(0.85)
                 } else if let icon = icon {
                     Image(systemName: icon)
-                        .font(.school(17, .semibold))
+                        .font(.vk(16, .semibold))
                 }
-                Text(isLoading ? "Подождите…" : title)
-                    .font(.school(17, .semibold))
+                Text(isLoading ? "Открываю…" : title)
+                    .font(.vk(14, .semibold))
             }
-            .foregroundColor(Color.white)
+            .foregroundColor(Color(hex: 0x8742EE))
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
-            .background(Color(hex: 0x2E5A88))
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .frame(height: 56)
+            .background(Color(hex: 0x8742EE).opacity(0.05))
+            .clipShape(Capsule())
         }
         .buttonStyle(.plain)
         .disabled(isLoading)
     }
 }
+
+// MARK: - Капсульная кнопка (обводка)
 
 struct OutlinedButton: View {
     let title: String
@@ -109,23 +81,25 @@ struct OutlinedButton: View {
             HStack(spacing: 10) {
                 if let icon = icon {
                     Image(systemName: icon)
-                        .font(.school(16, .semibold))
+                        .font(.vk(16, .semibold))
                 }
                 Text(title)
-                    .font(.school(16, .semibold))
+                    .font(.vk(14, .semibold))
             }
-            .foregroundColor(Color(hex: 0x2E5A88))
+            .foregroundColor(Color(hex: 0x8742EE))
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
+            .frame(height: 56)
             .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(Color(hex: 0x2E5A88), lineWidth: 1)
+                Capsule()
+                    .stroke(Color(hex: 0x8742EE), lineWidth: 1)
             )
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .clipShape(Capsule())
         }
         .buttonStyle(.plain)
     }
 }
+
+// MARK: - Текстовая кнопка
 
 struct TextButton: View {
     let title: String
@@ -135,46 +109,20 @@ struct TextButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.school(14, .semibold))
-                .foregroundColor(color ?? Color(hex: 0x6E6E6E))
-                .padding(.vertical, 6)
+                .font(.vk(14, .semibold))
+                .foregroundColor(color ?? Color(hex: 0x8742EE))
+                .padding(.vertical, 8)
         }
         .buttonStyle(.plain)
     }
 }
 
-// MARK: - Круглая иконк-кнопка
-
-struct IconCircleButton: View {
-    let icon: String
-    var tint: Color? = nil
-    var size: CGFloat = 44
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Image(systemName: icon)
-                .font(.school(size * 0.42, .semibold))
-                .foregroundColor(tint ?? Color(hex: 0x6E6E6E))
-                .frame(width: size, height: size)
-                .background(Color.white)
-                .clipShape(Circle())
-                .overlay(
-                    Circle()
-                        .stroke(Color(hex: 0xDDD9CE), lineWidth: 1)
-                )
-        }
-        .buttonStyle(.plain)
-    }
-}
-
-// MARK: - Чипы
+// MARK: - Чип
 
 struct MeshChip: View {
     let title: String
     var icon: String? = nil
     var selected: Bool = false
-    var tint: Color? = nil
     var action: () -> Void = {}
 
     var body: some View {
@@ -182,99 +130,98 @@ struct MeshChip: View {
             HStack(spacing: 6) {
                 if let icon = icon {
                     Image(systemName: icon)
-                        .font(.school(12, .semibold))
+                        .font(.vk(12, .semibold))
                 }
                 Text(title)
-                    .font(.school(13, .medium))
+                    .font(.vk(13, .medium))
                     .lineLimit(1)
             }
-            .foregroundColor(selected ? Color.white : Color(hex: 0x6E6E6E))
-            .padding(.horizontal, 12)
-            .padding(.vertical, 7)
-            .background(selected ? (tint ?? Color(hex: 0x2E5A88)) : Color.white)
+            .foregroundColor(selected ? Color.white : Color(hex: 0x8742EE))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(selected ? Color(hex: 0x8742EE) : Color.white.opacity(0.5))
             .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(selected ? Color.clear : Color(hex: 0xDDD9CE), lineWidth: 1)
+                Capsule()
+                    .stroke(selected ? Color.clear : Color(hex: 0xDFDEE0), lineWidth: 1)
             )
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .clipShape(Capsule())
         }
         .buttonStyle(.plain)
     }
 }
 
-// MARK: - Плитки
+// MARK: - Плитка статистики
 
 struct StatTile: View {
     let icon: String
     let value: String
     let caption: String
-    var tint: Color? = nil
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Image(systemName: icon)
-                .font(.school(17, .semibold))
-                .foregroundColor(tint ?? Color(hex: 0x2E5A88))
+                .font(.vk(18, .semibold))
+                .foregroundColor(Color(hex: 0x8742EE))
                 .frame(width: 36, height: 36)
-                .background((tint ?? Color(hex: 0x2E5A88)).opacity(0.10))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(Color(hex: 0x8742EE).opacity(0.06))
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             Text(value)
-                .font(.school(21, .bold))
-                .foregroundColor(Color(hex: 0x21211F))
+                .font(.vk(22, .bold))
+                .foregroundColor(Color(hex: 0x111111))
             Text(caption)
-                .font(.school(12))
-                .foregroundColor(Color(hex: 0x6E6E6E))
+                .font(.vk(13))
+                .foregroundColor(Color(hex: 0x636363))
                 .lineLimit(2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(Color(hex: 0xEFEDE4))
+        .padding(16)
+        .background(Color(hex: 0xF3F3F4))
         .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Color(hex: 0xDDD9CE), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 0, style: .continuous)
+                .stroke(Color(hex: 0xDFDEE0), lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 0, style: .continuous))
     }
 }
+
+// MARK: - Строка прогресса
 
 struct ProgressRow: View {
     let title: String
     let value: Double
     var caption: String? = nil
-    var tint: Color? = nil
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text(title)
-                    .font(.school(13, .medium))
-                    .foregroundColor(Color(hex: 0x21211F))
+                    .font(.vk(13, .medium))
+                    .foregroundColor(Color(hex: 0x111111))
                 Spacer()
                 Text(caption ?? "\(Int(value * 100))%")
-                    .font(.school(13, .semibold))
-                    .foregroundColor(tint ?? Color(hex: 0x2E5A88))
+                    .font(.vk(13, .semibold))
+                    .foregroundColor(Color(hex: 0x8742EE))
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color(hex: 0xE7E3D8))
+                    Capsule().fill(Color(hex: 0xDFDEE0))
                     Capsule()
-                        .fill(tint ?? Color(hex: 0x2E5A88))
+                        .fill(Color(hex: 0x8742EE))
                         .frame(width: max(4, geo.size.width * CGFloat(min(max(value, 0), 1))))
                 }
             }
-            .frame(height: 7)
+            .frame(height: 6)
         }
     }
 }
 
-// MARK: - Строки списка
+// MARK: - Строка списка
 
 struct ListRow: View {
     let icon: String
     let title: String
     var subtitle: String? = nil
     var trailing: String? = nil
-    var tint: Color? = nil
     var showChevron: Bool = true
     var action: (() -> Void)? = nil
 
@@ -292,21 +239,21 @@ struct ListRow: View {
     private var content: some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
-                .font(.school(17, .semibold))
-                .foregroundColor(tint ?? Color(hex: 0x2E5A88))
+                .font(.vk(17, .semibold))
+                .foregroundColor(Color(hex: 0x8742EE))
                 .frame(width: 42, height: 42)
-                .background((tint ?? Color(hex: 0x2E5A88)).opacity(0.10))
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .background(Color(hex: 0x8742EE).opacity(0.06))
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.school(15, .semibold))
-                    .foregroundColor(Color(hex: 0x21211F))
+                    .font(.vk(15, .semibold))
+                    .foregroundColor(Color(hex: 0x111111))
                     .multilineTextAlignment(.leading)
                 if let subtitle = subtitle {
                     Text(subtitle)
-                        .font(.school(12))
-                        .foregroundColor(Color(hex: 0x6E6E6E))
+                        .font(.vk(13))
+                        .foregroundColor(Color(hex: 0x636363))
                         .lineLimit(1)
                 }
             }
@@ -315,16 +262,16 @@ struct ListRow: View {
 
             if let trailing = trailing {
                 Text(trailing)
-                    .font(.school(13, .semibold))
-                    .foregroundColor(Color(hex: 0x6E6E6E))
+                    .font(.vk(13, .semibold))
+                    .foregroundColor(Color(hex: 0x636363))
             }
             if showChevron {
                 Image(systemName: "chevron.right")
-                    .font(.school(13, .semibold))
-                    .foregroundColor(Color(hex: 0x9A9A92))
+                    .font(.vk(13, .semibold))
+                    .foregroundColor(Color(hex: 0x766C8B))
             }
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, 14)
         .contentShape(Rectangle())
     }
 }
@@ -341,20 +288,20 @@ struct SectionHeader: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.school(19, .bold))
-                    .foregroundColor(Color(hex: 0x21211F))
+                    .font(.vk(20, .semibold))
+                    .foregroundColor(Color(hex: 0x111111))
                 if let subtitle = subtitle {
                     Text(subtitle)
-                        .font(.school(13))
-                        .foregroundColor(Color(hex: 0x6E6E6E))
+                        .font(.vk(14))
+                        .foregroundColor(Color(hex: 0x636363))
                 }
             }
             Spacer()
             if let actionTitle = actionTitle, let action = action {
                 Button(action: action) {
                     Text(actionTitle)
-                        .font(.school(13, .semibold))
-                        .foregroundColor(Color(hex: 0x2E5A88))
+                        .font(.vk(13, .semibold))
+                        .foregroundColor(Color(hex: 0x8742EE))
                 }
                 .buttonStyle(.plain)
             }
@@ -370,27 +317,27 @@ struct EmptyStateView: View {
     let message: String
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 16) {
             Image(systemName: icon)
-                .font(.school(44))
-                .foregroundColor(Color(hex: 0x9A9A92))
+                .font(.vk(48))
+                .foregroundColor(Color(hex: 0x766C8B))
             Text(title)
-                .font(.school(17, .semibold))
-                .foregroundColor(Color(hex: 0x21211F))
+                .font(.vk(18, .semibold))
+                .foregroundColor(Color(hex: 0x111111))
             Text(message)
-                .font(.school(13))
-                .foregroundColor(Color(hex: 0x6E6E6E))
+                .font(.vk(15))
+                .foregroundColor(Color(hex: 0x636363))
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 36)
+        .padding(.vertical, 40)
         .padding(.horizontal, 24)
-        .background(Color(hex: 0xEFEDE4))
+        .background(Color(hex: 0xF3F3F4))
         .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(Color(hex: 0xDDD9CE), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 0, style: .continuous)
+                .stroke(Color(hex: 0xDFDEE0), lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 0, style: .continuous))
     }
 }
 
@@ -418,35 +365,35 @@ struct ScreenScaffold<Content: View>: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            Color(hex: 0xF6F4EE).ignoresSafeArea()
+            Color(hex: 0xFBFAFC).ignoresSafeArea()
 
             VStack(spacing: 0) {
                 HStack(alignment: .center, spacing: 12) {
                     if showBack {
                         Button(action: { presentationMode.wrappedValue.dismiss() }) {
                             Image(systemName: "chevron.left")
-                                .font(.school(17, .semibold))
-                                .foregroundColor(Color(hex: 0x21211F))
+                                .font(.vk(17, .semibold))
+                                .foregroundColor(Color(hex: 0x111111))
                                 .frame(width: 44, height: 44)
-                                .background(Color.white)
+                                .background(Color.white.opacity(0.6))
                                 .clipShape(Circle())
                                 .overlay(
-                                    RoundedRectangle(cornerRadius: 22, style: .continuous)
-                                        .stroke(Color(hex: 0xDDD9CE), lineWidth: 1)
+                                    Circle()
+                                        .stroke(Color.white.opacity(0.5), lineWidth: 1)
                                 )
                         }
                         .buttonStyle(.plain)
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title)
-                            .font(.school(24, .bold))
-                            .foregroundColor(Color(hex: 0x21211F))
+                            .font(.vk(26, .semibold))
+                            .foregroundColor(Color(hex: 0x111111))
                             .lineLimit(1)
                             .minimumScaleFactor(0.75)
                         if let subtitle = subtitle {
                             Text(subtitle)
-                                .font(.school(13))
-                                .foregroundColor(Color(hex: 0x6E6E6E))
+                                .font(.vk(14))
+                                .foregroundColor(Color(hex: 0x636363))
                                 .lineLimit(1)
                         }
                     }
@@ -456,15 +403,15 @@ struct ScreenScaffold<Content: View>: View {
                     }
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 14)
-                .padding(.bottom, 14)
+                .padding(.top, 16)
+                .padding(.bottom, 16)
 
                 ScrollView(showsIndicators: false) {
-                    VStack(spacing: 16) {
+                    VStack(spacing: 20) {
                         content
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 24)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 32)
                 }
             }
         }
@@ -476,7 +423,7 @@ struct ScreenScaffold<Content: View>: View {
 struct DividerLine: View {
     var body: some View {
         Rectangle()
-            .fill(Color(hex: 0xE7E3D8))
+            .fill(Color(hex: 0xDFDEE0))
             .frame(height: 1)
     }
 }
@@ -487,10 +434,10 @@ struct AvatarView: View {
 
     var body: some View {
         Text(initials)
-            .font(.school(size * 0.38, .bold))
+            .font(.vk(size * 0.4, .bold))
             .foregroundColor(Color.white)
             .frame(width: size, height: size)
-            .background(Color(hex: 0x2E5A88))
+            .background(Color(hex: 0x8742EE))
             .clipShape(Circle())
     }
 }
@@ -504,27 +451,27 @@ struct ToggleRow: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
-                .font(.school(17, .semibold))
-                .foregroundColor(Color(hex: 0x2E5A88))
+                .font(.vk(17, .semibold))
+                .foregroundColor(Color(hex: 0x8742EE))
                 .frame(width: 42, height: 42)
-                .background(Color(hex: 0x2E5A88).opacity(0.10))
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .background(Color(hex: 0x8742EE).opacity(0.06))
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.school(15, .semibold))
-                    .foregroundColor(Color(hex: 0x21211F))
+                    .font(.vk(15, .semibold))
+                    .foregroundColor(Color(hex: 0x111111))
                 if let subtitle = subtitle {
                     Text(subtitle)
-                        .font(.school(12))
-                        .foregroundColor(Color(hex: 0x6E6E6E))
+                        .font(.vk(13))
+                        .foregroundColor(Color(hex: 0x636363))
                 }
             }
             Spacer()
             Toggle("", isOn: $isOn)
                 .labelsHidden()
-                .toggleStyle(SwitchToggleStyle(tint: Color(hex: 0x2E5A88)))
+                .toggleStyle(SwitchToggleStyle(tint: Color(hex: 0x8742EE)))
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, 12)
     }
 }
 
@@ -536,10 +483,10 @@ struct IconTile: View {
 
     var body: some View {
         Image(systemName: icon)
-            .font(.school(size * 0.42, .semibold))
+            .font(.vk(size * 0.42, .semibold))
             .foregroundColor(tint)
             .frame(width: size, height: size)
-            .background(tint.opacity(0.10))
+            .background(tint.opacity(0.06))
             .clipShape(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
     }
 }
@@ -550,29 +497,11 @@ struct ScoreBadge: View {
 
     var body: some View {
         Text("\(value)")
-            .font(.school(size * 0.5, .bold))
-            .foregroundColor(scoreColor(value))
+            .font(.vk(size * 0.5, .bold))
+            .foregroundColor(Color(hex: 0x8742EE))
             .frame(width: size, height: size)
-            .background(scoreContainer(value))
+            .background(Color(hex: 0x8742EE).opacity(0.05))
             .clipShape(RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
-    }
-
-    private func scoreColor(_ value: Int) -> Color {
-        switch value {
-        case 5: return Color(hex: 0x3F7E4A)
-        case 4: return Color(hex: 0x2E5A88)
-        case 3: return Color(hex: 0xA8590E)
-        default: return Color(hex: 0xA93226)
-        }
-    }
-
-    private func scoreContainer(_ value: Int) -> Color {
-        switch value {
-        case 5: return Color(hex: 0xE9F1EA)
-        case 4: return Color(hex: 0xE6EEF5)
-        case 3: return Color(hex: 0xFBF0E0)
-        default: return Color(hex: 0xF7E6E4)
-        }
     }
 }
 
@@ -582,11 +511,36 @@ struct CountBadge: View {
 
     var body: some View {
         Text(text)
-            .font(.school(12, .bold))
+            .font(.vk(12, .bold))
             .foregroundColor(color ?? Color.white)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
-            .background(color ?? Color(hex: 0xA93226))
+            .background(color ?? Color(hex: 0x8742EE))
             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+    }
+}
+
+// MARK: - Круглая иконк-кнопка
+
+struct IconCircleButton: View {
+    let icon: String
+    var tint: Color? = nil
+    var size: CGFloat = 44
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.vk(size * 0.42, .semibold))
+                .foregroundColor(tint ?? Color(hex: 0x636363))
+                .frame(width: size, height: size)
+                .background(Color.white.opacity(0.6))
+                .clipShape(Circle())
+                .overlay(
+                    Circle()
+                        .stroke(Color.white.opacity(0.5), lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
     }
 }
