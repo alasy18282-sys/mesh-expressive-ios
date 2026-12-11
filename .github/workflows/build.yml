@@ -53,10 +53,9 @@ jobs:
           rm -rf Payload MeshExpressive.ipa
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
-          cd Payload
-          zip -qry ../MeshExpressive.ipa *
-          cd ..
+          zip -qry MeshExpressive.ipa Payload
           ls -la MeshExpressive.ipa
+          unzip -l MeshExpressive.ipa | head -12
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
