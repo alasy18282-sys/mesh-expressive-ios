@@ -283,7 +283,7 @@ struct ListRow: View {
 
     private var content: some View {
         let rowTint = tint ?? Color(hex: 0x8742EE)
-        HStack(spacing: 14) {
+        return HStack(spacing: 14) {
             Image(systemName: icon)
                 .font(.vk(17, .semibold))
                 .foregroundColor(rowTint)
