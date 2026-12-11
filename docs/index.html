@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дневник МЭШ · iOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+  /* ===== Сферум дизайн-токены ===== */
+  :root{
+    --link:#8742EE;
+    --canvas:#FBFAFC;
+    --surface:#F3F3F4;
+    --surfaceRaised:#EAEAEB;
+    --text:#111111;
+    --textMuted:#636363;
+    --border:#DFDEE0;
+    --accent1:#312740;
+    --accent3:#766C8B;
+    --glass: rgba(255,255,255,0.62);
+    --glassPurple: rgba(135,66,238,0.04);
+    --radius-none:0px;
+    --radius-xs:16px;
+    --radius-full:9999px;
+    --space-xxs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:20px;--space-xl:24px;--space-xxl:40px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased}
+  body{
+    font-family:"VKSans","-apple-system","BlinkMacSystemFont","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--canvas);
+    color:var(--text);
+    line-height:1.38;
+    overflow-x:hidden;
+  }
+  a{color:var(--link);text-decoration:none}
+  /* ===== Кнопки (капсула, высота-driven) ===== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:inherit;font-size:14px;font-weight:600;
+    color:var(--link);
+    height:56px;
+    padding:0 32px;
+    background:rgba(135,66,238,0.05);
+    border:1px solid var(--border);
+    border-radius:var(--radius-full);
+    cursor:pointer;
+    transition:background .2s ease,transform .1s ease;
+    text-decoration:none;
+    min-width:260px;
+  }
+  .btn:hover{background:rgba(135,66,238,0.10)}
+  .btn:active{transform:scale(0.98)}
+  .btn.outline{background:transparent;border-color:var(--link)}
+  .btn.primary{background:var(--link);color:#fff;border:none}
+  .btn.primary:hover{background:#7a3cd9}
+  .btn.sm{height:48px;font-size:14px;padding:0 24px;min-width:200px}
+  /* ===== Шапка / навигация ===== */
+  header{
+    position:sticky;top:0;z-index:102;
+    background:rgba(251,250,252,0.8);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    max-width:1019px;margin:0 auto;padding:var(--space-xs) var(--space-md);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-size:20px;font-weight:600;letter-spacing:0;
+    color:var(--text);display:flex;align-items:center;gap:8px;
+  }
+  .logo .mark{
+    width:28px;height:28px;background:var(--link);border-radius:12px;
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;
+  }
+  .navLinks{display:none;gap:var(--space-lg)}
+  .navLinks a{font-size:14px;font-weight:500;color:var(--textMuted)}
+  .navLinks a:hover{color:var(--link)}
+  .menuBtn{display:none;background:none;border:none;cursor:pointer;font-size:20px;color:var(--text)}
+  /* == Герой == */
+  .hero{
+    position:relative;
+    padding:var(--space-xxl) var(--space-md) var(--space-xxl);
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero .grad{
+    position:absolute;inset:-20%;
+    background:linear-gradient(135deg,rgba(135,66,238,0.16) 0%,rgba(169,112,255,0.10) 100%);
+    z-index:0;
+  }
+  .hero > *{position:relative;z-index:1}
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;color:var(--link);
+    background:rgba(135,66,238,0.06);
+    padding:8px 16px;border-radius:var(--radius-full);border:1px solid var(--border);
+    margin-bottom:var(--space-xl);
+  }
+  h1{
+    font-size:56px;font-weight:500;line-height:1.11;
+    color:var(--text);margin-bottom:var(--space-lg);letter-spacing:0;
+  }
+  .sub{
+    font-size:20px;font-weight:500;color:var(--textMuted);
+    max-width:620px;margin:0 auto var(--space-xxl);
+    line-height:1.5;
+  }
+  .heroActions{display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap}
+  /* == Карточки (острые углы, стекло) == */
+  .card{
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,0.5);
+    border-radius:var(--radius-none);
+    padding:var(--space-xl);
+    margin-bottom:var(--space-lg);
+    backdrop-filter:blur(12px);
+    position:relative;
+    overflow:hidden;
+  }
+  .card:hover{transform:scale(1.02);transition:transform .2s ease}
+  .card h3{font-size:20px;font-weight:500;color:var(--text);margin-bottom:var(--space-sm)}
+  .card p{font-size:16px;color:var(--textMuted);line-height:1.5}
+  .card .tag{
+    display:inline-block;font-size:12px;font-weight:600;color:var(--link);
+    text-transform:uppercase;letter-spacing:0.2px;
+    background:rgba(135,66,238,0.06);
+    padding:4px 10px;border-radius:8px;border:1px solid var(--border);
+    margin-bottom:var(--space-md);
+  }
+  .grid{display:grid;gap:var(--space-lg)}
+  @media(min-width:768px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+  /* == Секции == */
+  section{max-width:1019px;margin:0 auto;padding:var(--space-xxl) var(--space-md)}
+  .secTitle{font-size:40px;font-weight:500;color:var(--text);margin-bottom:var(--space-lg);letter-spacing:0}
+  .secSub{font-size:16px;color:var(--textMuted);margin-bottom:var(--space-xl)}
+  /* == Скачивание == */
+  .download{
+    background:var(--surface);
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  }
+  .download .inner{text-align:center;padding:var(--space-xxl) var(--space-md)}
+  .download h2{font-size:40px;font-weight:500;color:var(--text);margin-bottom:var(--space-sm)}
+  .download p{color:var(--textMuted);margin-bottom:var(--space-xl)}
+  /* == Подвал == */
+  footer{
+    text-align:center;padding:var(--space-xxl) var(--space-md);
+    color:var(--textMuted);font-size:13px;
+    border-top:1px solid var(--border);
+  }
+  footer a{color:var(--link)}
+  /* == Мобильное меню == */
+  @media(max-width:767px){
+    .navLinks{position:absolute;top:100%;left:0;right:0;background:rgba(251,250,252,0.95);
+      flex-direction:none;display:none;padding:var(--space-lg);border-bottom:1px solid var(--border)}
+    .navLinks.open{display:flex}
+    .navLinks a{padding:var(--space-sm) 0;color:var(--text)}
+    .menuBtn{display:block}
+    h1{font-size:40px}
+    .heroActions{flex-direction:column;align-items:stretch}
+    .heroActions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo"><div class="mark">М</div><span>Дневник МЭШ</span></div>
+    <button class="menuBtn" onclick="toggleMenu()">☰</button>
+    <div class="navLinks" id="navLinks">
+      <a href="#features">Возможности</a>
+      <a href="#design">Дизайн</a>
+      <a href="#download">Скачать</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="grad"></div>
+  <div class="badge">iOS · совсем скоро в App Store</div>
+  <h1>Дневник МЭШ на iPhone</h1>
+  <p class="sub">Официальный неофициальный клиент Московской электронной школы. Расписание, оценки, задания, подарки и всё остальное — в одном честном приложении без шума и градиентов.</p>
+  <div class="heroActions">
+    <a class="btn primary" href="#download">Скачать IPA</a>
+    <a class="btn outline" href="#features">Подробнее</a>
+  </div>
+</section>
+
+<section id="features">
+  <div class="secTitle">Возможности</div>
+  <div class="secSub">Все разделы Android-приложения перенесены на iOS с соблюдением дизайн-системы Сферум.</div>
+  <div class="grid">
+    <div class="card">
+      <div class="tag">Главная</div>
+      <h3>Дашборд</h3>
+      <p>Средний балл, расписание на сегодня, домашние задания и последние оценки на одном экране.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Расписание</div>
+      <h3>Уроки</h3>
+      <p>Расписание звонков, кабинетов и преподавателей на неделю.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Задания</div>
+      <h3>Домашнее задание</h3>
+      <p>Текущие задания с отметкой о выполнении и дедлайнами.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Оценки</div>
+      <h3>Дневник оценок</h3>
+      <p>Все оценки по предметам с комментариями учителей.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Питание</div>
+      <h3>Москвёнок</h3>
+      <p>Баланс карты, меню школы и история операций.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Ещё</div>
+      <h3>Хаб разделов</h3>
+      <p>Портфолио, тетрадь, навыки, рейтинг, события, посещаемость, класс, кружки, настройки.</p>
+    </div>
+  </div>
+</section>
+
+<section id="design">
+  <div class="secTitle">Дизайн</div>
+  <div class="secSub">Сделан по гайдлайну <a href="https://github.com/heydamir/unslop" target="_blank">unslop</a> и токенам <a href="https://sferum.ru" target="_blank">Сферум</a> — без «ии-слипа», градиентов и теней.</div>
+  <div class="grid">
+    <div class="card">
+      <h3>Жидкое стекло</h3>
+      <p>Карточки — матовое стекло с фиолетовым отливом, глубина через прозрачность, без теней.</p>
+    </div>
+    <div class="card">
+      <h3>Капсульные кнопки</h3>
+      <p>Округление 9999px, высота 56px, фон rgba(135,66,238,0.05) — единственный акцентный цвет.</p>
+    </div>
+    <div class="card">
+      <h3>Типографика</h3>
+      <p>VK Sans-стиль, веса 400/500/600, интервалы по 4px сетке.</p>
+    </div>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="inner">
+    <h2>Скачать приложение</h2>
+    <p>Неподписанная сборка для iOS. Установите через iLoader, SideLoadly или SideStore.</p>
+    <a class="btn primary" href="https://github.com/alasy18282-sys/mesh-expressive-ios/releases/download/v4.0.0/MeshExpressive.ipa" download>MeshExpressive.ipa (v4.0.0)</a>
+    <p style="margin-top:var(--space-lg);font-size:13px;color:var(--textMuted)">Bundle ID: ru.mesh.expressive.ios · iOS 15.0+ · Сборка без подписи</p>
+  </div>
+</section>
+
+<footer>
+  Дневник МЭШ · iOS-порт mesh_expressive 2.9.7 &mdash; неофициальный клиент МЭШ.
+  <br>
+  Вход через <a href="https://school.mos.ru" target="_blank">school.mos.ru</a> · Дизайн: Сферум + unslop
+</footer>
+
+<script>
+  function toggleMenu(){
+    const el=document.getElementById('navLinks');
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
