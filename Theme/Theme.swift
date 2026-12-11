@@ -167,9 +167,9 @@ extension Font {
 
 // MARK: - Жидкое стекло (Liquid Glass)
 
-struct GlassModifier: ViewModifier {
-    func body(content: Content) -> some View {
-        content
+extension View {
+    func glass() -> some View {
+        self
             .background(
                 ZStack {
                     Color.white.opacity(0.62)          // матовое стекло
@@ -187,11 +187,5 @@ struct GlassModifier: ViewModifier {
                     .blur(radius: 12, opaque: false)
             )
             .compositingGroup()
-    }
-}
-
-extension View {
-    func glass() -> some View {
-        modifier(GlassModifier())
     }
 }
