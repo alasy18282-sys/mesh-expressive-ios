@@ -74,6 +74,9 @@ final class AppTheme: ObservableObject {
     private var l: MeshPalette { MeshPalette.light }
 
     // Акцент
+    var accent: Color { l.accent }
+    var accentSoft: Color { l.accentSoft }
+    var accentText: Color { l.accentText }
     var primary: Color { l.accent }
     var onPrimary: Color { l.accentText }
     var primaryContainer: Color { l.accentSoft }
