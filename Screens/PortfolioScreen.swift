@@ -92,7 +92,7 @@ struct PortfolioScreen: View {
             } else {
                 VStack(spacing: 10) {
                     SectionHeader(title: "Итоговые оценки", subtitle: "2-я четверть")
-                    ForEach(DemoData.subjects) { subject in
+                    ForEach(DemoData.subjects, id: \.id) { subject in
                         MeshCard(padding: 12) {
                             HStack(spacing: 12) {
                                 IconTile(icon: subject.icon, tint: DemoData.tint(subject.tintIndex, theme), size: 36)

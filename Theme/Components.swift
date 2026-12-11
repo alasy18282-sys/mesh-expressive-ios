@@ -143,6 +143,31 @@ struct TextButton: View {
     }
 }
 
+// MARK: - Круглая иконк-кнопка
+
+struct IconCircleButton: View {
+    let icon: String
+    var tint: Color? = nil
+    var size: CGFloat = 44
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.school(size * 0.42, .semibold))
+                .foregroundColor(tint ?? Color(hex: 0x6E6E6E))
+                .frame(width: size, height: size)
+                .background(Color.white)
+                .clipShape(Circle())
+                .overlay(
+                    Circle()
+                        .stroke(Color(hex: 0xDDD9CE), lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 // MARK: - Чипы
 
 struct MeshChip: View {
