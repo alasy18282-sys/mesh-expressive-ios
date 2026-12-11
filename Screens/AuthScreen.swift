@@ -58,7 +58,6 @@ struct AuthScreen: View {
                             title: "Войти",
                             icon: "arrow.right.circle.fill",
                             isLoading: isLoading,
-                            enabled: canSubmit,
                             action: attemptLogin
                         )
 
@@ -66,13 +65,9 @@ struct AuthScreen: View {
                             entryDemo(note: "Вход через ЕСИА появится в следующем обновлении. Открыт демо-режим.")
                         }
 
-                        Button(action: { entryDemo(note: nil) }) {
-                            Text("Продолжить в демо-режиме")
-                                .font(.mesh(14, .semibold))
-                                .foregroundColor(theme.primary)
-                                .padding(.vertical, 6)
+                        OutlinedButton(title: "Продолжить в демо-режиме", icon: "flask.fill") {
+                            entryDemo(note: nil)
                         }
-                        .buttonStyle(.plain)
                     }
                     .padding(.horizontal, 20)
 
@@ -251,6 +246,10 @@ struct AuthScreen: View {
 
     private func attemptLogin() {
         errorMessage = nil
+        guard canSubmit else {
+            errorMessage = "Введите логин и пароль МЭШ или продолжите в демо-режиме"
+            return
+        }
         isLoading = true
 
         Task {
