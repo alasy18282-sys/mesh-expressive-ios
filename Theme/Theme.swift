@@ -167,19 +167,9 @@ extension Font {
 
 // MARK: - Жидкое стекло (Liquid Glass)
 
-struct GlassCard<Content: View>: View {
-    var padding: CGFloat = 20
-    @ViewBuilder let content: Content
-
-    init(padding: CGFloat = 20, @ViewBuilder content: () -> Content) {
-        self.padding = padding
-        self.content = content()
-    }
-
-    var body: some View {
+struct GlassModifier: ViewModifier {
+    func body(content: Content) -> some View {
         content
-            .padding(padding)
-            .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 ZStack {
                     Color.white.opacity(0.62)          // матовое стекло
@@ -197,5 +187,11 @@ struct GlassCard<Content: View>: View {
                     .blur(radius: 12, opaque: false)
             )
             .compositingGroup()
+    }
+}
+
+extension View {
+    func glass() -> some View {
+        modifier(GlassModifier())
     }
 }

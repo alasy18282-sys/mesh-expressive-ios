@@ -36,6 +36,46 @@ struct SmallPillShape: Shape {
     }
 }
 
+struct MeshCard<Content: View>: View {
+    var padding: CGFloat = 20
+    var background: Color? = nil
+    var borderColor: Color? = nil
+    @ViewBuilder let content: Content
+
+    init(padding: CGFloat = 20,
+         background: Color? = nil,
+         borderColor: Color? = nil,
+         @ViewBuilder content: () -> Content) {
+        self.padding = padding
+        self.background = background
+        self.borderColor = borderColor
+        self.content = content()
+    }
+
+    var body: some View {
+        content
+            .padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                ZStack {
+                    Color.white.opacity(0.62)          // матовое стекло
+                    Color(hex: 0x8742EE).opacity(0.04) // фиолетовый отлив (Сферум)
+                }
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 0, style: .continuous)
+                    .stroke(borderColor ?? Color.white.opacity(0.5), lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 0, style: .continuous))
+            .background(
+                RoundedRectangle(cornerRadius: 0, style: .continuous)
+                    .fill(Color.white.opacity(0.55))
+                    .blur(radius: 12, opaque: false)
+            )
+            .compositingGroup()
+    }
+}
+
 // MARK: - Капсульная кнопка (основная)
 
 struct FilledButton: View {
@@ -156,14 +196,16 @@ struct StatTile: View {
     let icon: String
     let value: String
     let caption: String
+    var tint: Color? = nil
 
     var body: some View {
+        let tileTint = tint ?? Color(hex: 0x8742EE)
         VStack(alignment: .leading, spacing: 12) {
             Image(systemName: icon)
                 .font(.vk(18, .semibold))
-                .foregroundColor(Color(hex: 0x8742EE))
+                .foregroundColor(tileTint)
                 .frame(width: 36, height: 36)
-                .background(Color(hex: 0x8742EE).opacity(0.06))
+                .background(tileTint.opacity(0.06))
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             Text(value)
                 .font(.vk(22, .bold))
