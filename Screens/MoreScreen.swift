@@ -11,8 +11,6 @@ struct MoreScreen: View {
     @EnvironmentObject var session: SessionManager
     @EnvironmentObject var theme: AppTheme
 
-    @State private var showAbout = false
-
     var body: some View {
         ZStack {
             theme.background.ignoresSafeArea()
@@ -98,7 +96,8 @@ struct MoreScreen: View {
                 .padding(.top, rows.isEmpty ? 0 : 24)
                 .padding(.bottom, 8)
             VStack(spacing: 0) {
-                ForEach(rows, id: \.id) { row in
+                ForEach(0..<rows.count, id: \.self) { index in
+                    let row = rows[index]
                     Button(action: {}) {
                         HStack(spacing: 14) {
                             Image(systemName: row.icon)
@@ -127,9 +126,9 @@ struct MoreScreen: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    if row.id != rows.last?.id {
+                    if index < rows.count - 1 {
                         DividerLine()
-                            .padding(.init(top: 0, leading: 84, bottom: 0, trailing: 0))
+                            .padding(.leading, 20)
                     }
                 }
             }
