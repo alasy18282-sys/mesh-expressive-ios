@@ -121,6 +121,7 @@ struct QuickTile: View {
 // MARK: - Урок на сегодня
 
 struct TodayLessonRow: View {
+    @EnvironmentObject var theme: AppTheme
     let lesson: Lesson
 
     var body: some View {

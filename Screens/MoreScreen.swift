@@ -98,7 +98,7 @@ struct MoreScreen: View {
                 .padding(.top, rows.isEmpty ? 0 : 24)
                 .padding(.bottom, 8)
             VStack(spacing: 0) {
-                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                ForEach(rows) { row in
                     Button(action: {}) {
                         HStack(spacing: 14) {
                             Image(systemName: row.icon)
@@ -127,9 +127,9 @@ struct MoreScreen: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    if index < rows.count - 1 {
+                    if row.id != rows.last?.id {
                         DividerLine()
-                            .padding(.leading, 84)
+                            .padding([.leading], 84)
                     }
                 }
             }

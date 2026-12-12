@@ -68,6 +68,7 @@ struct HomeworkScreen: View {
 // MARK: - Строка домашнего задания
 
 struct HomeworkRow: View {
+    @EnvironmentObject var theme: AppTheme
     let homework: Homework
 
     var body: some View {
