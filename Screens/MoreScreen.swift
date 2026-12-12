@@ -97,20 +97,19 @@ struct MoreScreen: View {
                 .padding(.bottom, 8)
             VStack(spacing: 0) {
                 ForEach(0..<rows.count, id: \.self) { index in
-                    let row = rows[index]
                     Button(action: {}) {
                         HStack(spacing: 14) {
-                            Image(systemName: row.icon)
+                            Image(systemName: rows[index].icon)
                                 .font(.pixel(17, .semibold))
-                                .foregroundColor(row.tint)
+                                .foregroundColor(rows[index].tint)
                                 .frame(width: 42, height: 42)
-                                .background(row.tint.opacity(0.12))
+                                .background(rows[index].tint.opacity(0.12))
                                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(row.title)
+                                Text(rows[index].title)
                                     .font(.pixel(16, .semibold))
                                     .foregroundColor(.white)
-                                if let subtitle = row.subtitle {
+                                if let subtitle = rows[index].subtitle {
                                     Text(subtitle)
                                         .font(.pixel(13))
                                         .foregroundColor(theme.onSurfaceVariant)
@@ -128,7 +127,6 @@ struct MoreScreen: View {
                     .buttonStyle(.plain)
                     if index < rows.count - 1 {
                         DividerLine()
-                            .padding(.leading, 20)
                     }
                 }
             }
