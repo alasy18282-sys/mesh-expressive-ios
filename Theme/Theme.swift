@@ -78,6 +78,29 @@ final class AppTheme: ObservableObject {
     var successSoft: Color { l.successSoft }
     var outline: Color { l.outline }
 
+    // Акцент (семантический цвет — только фиолетовый)
+    var accent: Color { l.accent }
+    var accentSoft: Color { l.accentSoft }
+    var accentText: Color { l.accentText }
+    var secondary: Color { l.inkSoft }
+    var warning: Color { l.warning }
+    var warningContainer: Color { l.warningSoft }
+    var error: Color { l.error }
+    var errorContainer: Color { l.errorSoft }
+    var info: Color { l.accent }
+    var infoContainer: Color { l.accentSoft }
+    var gold: Color { l.warning }
+    var goldContainer: Color { l.warningSoft }
+    var moskvenok: Color { l.accent }
+    var moskvenokContainer: Color { l.accentSoft }
+
+    // Поверхности контейнеров (совместимость)
+    var surfaceContainerLowest: Color { l.background }
+    var surfaceContainerLow: Color { l.surfaceVariant }
+    var surfaceContainer: Color { l.surfaceVariant }
+    var surfaceContainerHigh: Color { l.surfaceVariant }
+    var surfaceContainerHighest: Color { l.divider }
+
     // Координатор выбранной вкладки нижней навигации
     @Published var selectedTab: BottomTab = .home
 
