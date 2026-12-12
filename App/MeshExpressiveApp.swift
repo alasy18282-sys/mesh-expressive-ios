@@ -81,13 +81,13 @@ struct MainTabView: View {
     var body: some View {
         Group {
             switch theme.selectedTab {
-            case .dashboard:
+            case .home:
                 DashboardScreen()
-            case .schedule:
+            case .calendar:
                 ScheduleScreen()
-            case .homework:
+            case .tasks:
                 HomeworkScreen()
-            case .marks:
+            case .stars:
                 MarksScreen()
             case .more:
                 MoreScreen()
