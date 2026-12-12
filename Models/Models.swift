@@ -70,6 +70,7 @@ struct Lesson: Identifiable, Hashable {
     var isExtra: Bool = false
     var homework: String? = nil
     var tintIndex: Int = 0
+    var grade: String? = nil
 }
 
 struct ScheduleDay: Identifiable, Hashable {
@@ -490,6 +491,16 @@ enum DemoData {
 
     static func subject(for id: String) -> Subject? {
         subjects.first { $0.id == id }
+    }
+
+    static func gradeFor(_ subject: Subject) -> String {
+        switch subject.id {
+        case "s1": return "5"
+        case "s2": return "3"
+        case "s3": return "A"
+        case "s4": return "ОСБ"
+        default: return "5"
+        }
     }
 
     static func tint(_ index: Int, _ theme: AppTheme) -> Color {

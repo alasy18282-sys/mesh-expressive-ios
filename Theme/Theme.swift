@@ -2,14 +2,8 @@
 //  Theme.swift
 //  MeshExpressive
 //
-//  Дневник МЭШ — дизайн-система.
-//
-//  Направление: Сферум + Liquid Glass (iOS 26).
-//  • Фиолетовый акцент #8742EE — единственный семантический цвет
-//  • Капсульные кнопки, округление 9999px
-//  • Глубина через прозрачность и цветовые блоки — БЕЗ теней
-//  • Типографика VK Sans-стиль (system, веса 400/500/600)
-//  • Фон холста #FBFAFC, материалы — матовое стекло
+//  Минималистичный тёмный дизайн «Google Pixel» (Material 3 dark).
+//  Точное повторение интерфейса из скриншотов пользователя.
 //
 
 import SwiftUI
@@ -27,28 +21,33 @@ extension Color {
     }
 }
 
-struct SferumPalette {
-    // --- Токены сферум.ru ---
-    let link = Color(hex: 0x8742EE)      // первичный акцент / CTA
-    let canvas = Color(hex: 0xFBFAFC)    // фон страницы (почти белый)
-    let accent1 = Color(hex: 0x312740)   // тёмный фиолет (декоративный)
-    let accent2 = Color(hex: 0x3F3B4A)   // угольный (декоративный)
-    let accent3 = Color(hex: 0x766C8B)   // приглушённый фиолет (декоративный)
-    let neutral1 = Color(hex: 0x000000)  // чистый чёрный (текст)
+struct PixelPalette {
+    // Фон — почти чёрный (как на скриншотах)
+    let background = Color(hex: 0x121212)
+    // Поверхность карточек — чуть светлее фона
+    let surface = Color(hex: 0x1C1C1C)
+    // Вторичная поверхность (выделенные дни, фильтры)
+    let surfaceVariant = Color(hex: 0x2A2A2A)
+    // Активный стейт / акцент — базовый коричневый-золотистый как на фото
+    let primary = Color(hex: 0xC49A6C)
+    let primaryContainer = Color(hex: 0x3A2E20)
+    let onPrimary = Color(hex: 0xFFFFFF)
+    let onPrimaryContainer = Color(hex: 0xF5E6D3)
 
-    // --- Поверхности (светлая тема) ---
-    let surface = Color(hex: 0xF3F3F4)       // поверхность
-    let surfaceRaised = Color(hex: 0xEAEAEB) // приподнятая поверхность
-    let text = Color(hex: 0x111111)          // чистый чёрный (текст)
-    let textMuted = Color(hex: 0x636363)
-    let border = Color(hex: 0xDFDEE0)
+    // Текст
+    let onSurface = Color(hex: 0xFFFFFF)
+    let onSurfaceVariant = Color(hex: 0xB0B0B0)
+    let onSurfaceMuted = Color(hex: 0x707070)
 
-    // --- Жидкое стекло / матовые материалы ---
-    let glassBg = Color.white.opacity(0.55)      // базовое стекло
-    let glassPurple = Color(hex: 0x8742EE).opacity(0.08) // фиолетовое стекло
-    let glassBorder = Color.white.opacity(0.5)
+    // Семантика оценок — зелёный как на скриншотах
+    let success = Color(hex: 0x4CAF50)
+    let successContainer = Color(hex: 0x1B5E20)
+    let successSoft = Color(hex: 0x2E7D32)
 
-    static let light = SferumPalette()
+    // Границы / разделители
+    let outline = Color(hex: 0x333333)
+
+    static let light = PixelPalette()
 }
 
 final class AppTheme: ObservableObject {
@@ -62,89 +61,55 @@ final class AppTheme: ObservableObject {
         isDark = UserDefaults.standard.bool(forKey: "mesh.theme.dark")
     }
 
-    private var l: SferumPalette { SferumPalette.light }
+    private var l: PixelPalette { PixelPalette.light }
 
-    // Акцент (семантический цвет — только фиолетовый)
-    var accent: Color { l.link }
-    var accentSoft: Color { l.link.opacity(0.05) }
-    var accentText: Color { l.link }
-    var primary: Color { l.link }
-    var onPrimary: Color { l.neutral1 }
-    var primaryContainer: Color { l.link.opacity(0.05) }
-    var onPrimaryContainer: Color { l.link }
+    var background: Color { l.background }
+    var surface: Color { l.surface }
+    var surfaceVariant: Color { l.surfaceVariant }
+    var primary: Color { l.primary }
+    var primaryContainer: Color { l.primaryContainer }
+    var onPrimary: Color { l.onPrimary }
+    var onPrimaryContainer: Color { l.onPrimaryContainer }
+    var onSurface: Color { l.onSurface }
+    var onSurfaceVariant: Color { l.onSurfaceVariant }
+    var onSurfaceMuted: Color { l.onSurfaceMuted }
+    var success: Color { l.success }
+    var successContainer: Color { l.successContainer }
+    var successSoft: Color { l.successSoft }
+    var outline: Color { l.outline }
 
-    // Вторичные (нейтральные, без семантики)
-    var secondary: Color { l.accent3 }
-    var onSecondary: Color { l.neutral1 }
-    var secondaryContainer: Color { l.surface }
-    var onSecondaryContainer: Color { l.text }
+    // Координатор выбранной вкладки нижней навигации
+    @Published var selectedTab: BottomTab = .dashboard
 
-    // Третичные (декоративные)
-    var tertiary: Color { l.accent2 }
-    var onTertiary: Color { l.neutral1 }
-    var tertiaryContainer: Color { l.accent2.opacity(0.06) }
-    var onTertiaryContainer: Color { l.text }
-
-    // Фон и поверхности
-    var surface: Color { l.canvas }
-    var onSurface: Color { l.neutral1 }
-    var surfaceVariant: Color { l.surface }
-    var onSurfaceVariant: Color { l.textMuted }
-
-    var surfaceContainerLowest: Color { l.canvas }
-    var surfaceContainerLow: Color { l.surface }
-    var surfaceContainer: Color { l.surfaceRaised }
-    var surfaceContainerHigh: Color { l.surfaceRaised }
-    var surfaceContainerHighest: Color { l.border }
-
-    // Рамки
-    var outline: Color { l.border }
-    var outlineVariant: Color { l.border.opacity(0.5) }
-
-    // Семантические цвета — СФЕРУМ НЕ ИСПОЛЬЗУЕТ их. Оставлены как алиасы на фиолет,
-    // чтобы экраны собирались, но в интерфейсе не светились красным/зелёным.
-    var error: Color { l.link }
-    var onError: Color { l.canvas }
-    var errorContainer: Color { l.link.opacity(0.05) }
-    var onErrorContainer: Color { l.link }
-
-    var success: Color { l.link }
-    var successContainer: Color { l.link.opacity(0.05) }
-
-    var warning: Color { l.link }
-    var warningContainer: Color { l.link.opacity(0.05) }
-
-    var info: Color { l.link }
-    var infoContainer: Color { l.link.opacity(0.05) }
-
-    var gold: Color { l.link }
-    var goldContainer: Color { l.link.opacity(0.05) }
-
-    var moskvenok: Color { l.link }
-    var moskvenokContainer: Color { l.link.opacity(0.05) }
-
-    /// Жидкое стекло — базовый материал карточки (матовое стекло с фиолетовым отливом).
-    var glass: some ShapeStyle {
-        Color.white.opacity(0.6)
+    // Цвет оценки (зелёный как на фото, остальные — приглушённые)
+    func scoreColor(_ value: Int) -> Color {
+        switch value {
+        case 5: return l.success
+        case 4: return l.primary
+        case 3: return l.onSurfaceVariant
+        default: return l.outline
+        }
     }
 
-    /// Цвет оценки — сферум не вводит семантику оценок, возвращаем фиолет.
-    func scoreColor(_ value: Int) -> Color { l.link }
-    func scoreContainer(_ value: Int) -> Color { l.link.opacity(0.05) }
+    func scoreContainer(_ value: Int) -> Color {
+        switch value {
+        case 5: return l.successContainer
+        case 4: return l.primaryContainer
+        case 3: return l.surfaceVariant
+        default: return l.surfaceVariant
+        }
+    }
 
     func applyAppearance() {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithTransparentBackground()
         appearance.backgroundColor = UIColor.clear
-        appearance.titleTextAttributes = [.foregroundColor: UIColor(l.neutral1)]
-        appearance.largeTitleTextAttributes = [.foregroundColor: UIColor(l.neutral1)]
         UINavigationBar.appearance().standardAppearance = appearance
         UINavigationBar.appearance().scrollEdgeAppearance = appearance
         UINavigationBar.appearance().compactAppearance = appearance
 
         let tab = UITabBarAppearance()
         tab.configureWithTransparentBackground()
-        tab.backgroundColor = UIColor.clear
         UITabBar.appearance().standardAppearance = tab
         if #available(iOS 15.0, *) {
             UITabBar.appearance().scrollEdgeAppearance = tab
@@ -152,40 +117,13 @@ final class AppTheme: ObservableObject {
     }
 }
 
-// MARK: - Типографика (VK Sans-стиль)
+// MARK: - Типографика
 
 extension Font {
-    static func vk(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
+    static func pixel(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
         .system(size: size, weight: weight, design: .default)
     }
-
-    /// Алиас для совместимости со старыми экранами.
     static func mesh(_ size: CGFloat, _ weight: Font.Weight = .regular, rounded: Bool = false) -> Font {
         .system(size: size, weight: weight, design: .default)
-    }
-}
-
-// MARK: - Жидкое стекло (Liquid Glass)
-
-extension View {
-    func glass() -> some View {
-        self
-            .background(
-                ZStack {
-                    Color.white.opacity(0.62)          // матовое стекло
-                    Color(hex: 0x8742EE).opacity(0.04) // фиолетовый отлив (Сферум)
-                }
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 0, style: .continuous)
-                    .stroke(Color.white.opacity(0.5), lineWidth: 1)
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 0, style: .continuous))
-            .background(
-                RoundedRectangle(cornerRadius: 0, style: .continuous)
-                    .fill(Color.white.opacity(0.55))
-                    .blur(radius: 12, opaque: false)
-            )
-            .compositingGroup()
     }
 }

@@ -77,65 +77,21 @@ enum MainTab: Int, CaseIterable, Identifiable {
 
 struct MainTabView: View {
     @EnvironmentObject var theme: AppTheme
-    @State private var selection: MainTab = .dashboard
 
     var body: some View {
-        TabView(selection: $selection) {
-            NavigationView {
+        Group {
+            switch theme.selectedTab {
+            case .dashboard:
                 DashboardScreen()
-                    .navigationBarHidden(true)
-            }
-            .navigationViewStyle(StackNavigationViewStyle())
-            .tabItem {
-                Image(systemName: MainTab.dashboard.icon)
-                Text(MainTab.dashboard.title)
-            }
-            .tag(MainTab.dashboard)
-
-            NavigationView {
+            case .schedule:
                 ScheduleScreen()
-                    .navigationBarHidden(true)
-            }
-            .navigationViewStyle(StackNavigationViewStyle())
-            .tabItem {
-                Image(systemName: MainTab.schedule.icon)
-                Text(MainTab.schedule.title)
-            }
-            .tag(MainTab.schedule)
-
-            NavigationView {
+            case .homework:
                 HomeworkScreen()
-                    .navigationBarHidden(true)
-            }
-            .navigationViewStyle(StackNavigationViewStyle())
-            .tabItem {
-                Image(systemName: MainTab.homework.icon)
-                Text(MainTab.homework.title)
-            }
-            .tag(MainTab.homework)
-
-            NavigationView {
+            case .marks:
                 MarksScreen()
-                    .navigationBarHidden(true)
-            }
-            .navigationViewStyle(StackNavigationViewStyle())
-            .tabItem {
-                Image(systemName: MainTab.marks.icon)
-                Text(MainTab.marks.title)
-            }
-            .tag(MainTab.marks)
-
-            NavigationView {
+            case .more:
                 MoreScreen()
-                    .navigationBarHidden(true)
             }
-            .navigationViewStyle(StackNavigationViewStyle())
-            .tabItem {
-                Image(systemName: MainTab.more.icon)
-                Text(MainTab.more.title)
-            }
-            .tag(MainTab.more)
         }
-        .accentColor(theme.primary)
     }
 }
