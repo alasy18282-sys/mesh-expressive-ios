@@ -65,7 +65,7 @@ struct MarksScreen: View {
                     .padding(.top, 12)
 
                     VStack(spacing: 12) {
-                        ForEach(DemoData.subjects) { subject in
+                        ForEach(DemoData.subjects, id: \.id) { subject in
                             SubjectRow(
                                 name: subject.name,
                                 subtitle: "0 оценок · Четвертная оценка выставлена",
