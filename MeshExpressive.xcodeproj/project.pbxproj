@@ -10,24 +10,12 @@
 		7BBDACCE1CBB842047D39600 /* MeshExpressiveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8D2BB35BC98C93EE9084AD /* MeshExpressiveApp.swift */; };
 		E581FFD4AD5996D774C455D9 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 045388B3F404D86BBDF7B424 /* Models.swift */; };
 		7BAB99393A3E072BFDDB479E /* MeshService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C83BF1AF92C684606EC1A24 /* MeshService.swift */; };
-		891CFBAB239A034CB04EF9AF /* AttendanceScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9004396738EFA965E2086D6 /* AttendanceScreen.swift */; };
 		2A6226492048CE3D520D3085 /* AuthScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E27C4DB9805438F17D837E1F /* AuthScreen.swift */; };
-		4D34F103B904FE0EB94E238C /* CirclesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A707700C926E022BAFE433C /* CirclesScreen.swift */; };
-		5CC725832BE6438CA6C53653 /* ClassmatesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7980C1BC4C13AE35CE53A36B /* ClassmatesScreen.swift */; };
 		8C20C24EDED3D20C0CCA08A4 /* DashboardScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A57F006217A49F07FF5BA425 /* DashboardScreen.swift */; };
-		DABF086CB5B54C99FA814D15 /* EventsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 952D7B751DC15A156E18ADF0 /* EventsScreen.swift */; };
-		511CF947536C8BBB005512E6 /* GiftsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D31DC69B9D64F4EAAAFFBA9A /* GiftsScreen.swift */; };
 		DAA4D13FCD2E6784BB0E6C48 /* HomeworkScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59E4C231224F60F5494D2B69 /* HomeworkScreen.swift */; };
 		A6ABB11BF7C52D82F47E2144 /* MarksScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 424DCB046D2F63A97D0726F2 /* MarksScreen.swift */; };
-		F82CE8F45223F411BF79BB05 /* MealsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A00269A3B040948E5EAD526 /* MealsScreen.swift */; };
 		6119EE83CFBBF6A86B834516 /* MoreScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C8C4B313D50043035736AAD /* MoreScreen.swift */; };
-		EFDC3077343FD0997D060EBB /* MoskvenokScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB85217E78D788EFBD5809D5 /* MoskvenokScreen.swift */; };
-		133A10DA3F9C8831DC36A1C8 /* PortfolioScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF0AE7C255D240692A78284 /* PortfolioScreen.swift */; };
-		25DF483CBF6664C66D80CA31 /* RatingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0BE65CA464BEE38B9EEBE2 /* RatingScreen.swift */; };
 		FC80279DC3A90C55E5AFAB41 /* ScheduleScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 731E54FD1E114A754F2D5459 /* ScheduleScreen.swift */; };
-		8895B32625FA228863D73EE4 /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1943A407D50BB7B595B56CC /* SettingsScreen.swift */; };
-		296DBA37A8BFEAAFD829A5DC /* SoftSkillsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7EF50FECB3E231FEC5488B0 /* SoftSkillsScreen.swift */; };
-		AEF714D3A7A78043C9BAE56A /* WorkbookScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 042A7A605E693E3BD7A60A05 /* WorkbookScreen.swift */; };
 		5F6BC1B070FA0849EF7FEF26 /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7560949B2A6290C2C9E0959 /* SessionManager.swift */; };
 		B3D153275C86C5167269AF1E /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11FDF2AAC7F841240B5FD31 /* Components.swift */; };
 		39D741B36E1B24FE59A09425 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA75F4FE125BA949A4918E39 /* Theme.swift */; };
@@ -38,24 +26,12 @@
 		9F8D2BB35BC98C93EE9084AD /* MeshExpressiveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/MeshExpressiveApp.swift"; sourceTree = "<group>"; };
 		045388B3F404D86BBDF7B424 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models/Models.swift"; sourceTree = "<group>"; };
 		6C83BF1AF92C684606EC1A24 /* MeshService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Network/MeshService.swift"; sourceTree = "<group>"; };
-		D9004396738EFA965E2086D6 /* AttendanceScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/AttendanceScreen.swift"; sourceTree = "<group>"; };
 		E27C4DB9805438F17D837E1F /* AuthScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/AuthScreen.swift"; sourceTree = "<group>"; };
-		5A707700C926E022BAFE433C /* CirclesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/CirclesScreen.swift"; sourceTree = "<group>"; };
-		7980C1BC4C13AE35CE53A36B /* ClassmatesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/ClassmatesScreen.swift"; sourceTree = "<group>"; };
 		A57F006217A49F07FF5BA425 /* DashboardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/DashboardScreen.swift"; sourceTree = "<group>"; };
-		952D7B751DC15A156E18ADF0 /* EventsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/EventsScreen.swift"; sourceTree = "<group>"; };
-		D31DC69B9D64F4EAAAFFBA9A /* GiftsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/GiftsScreen.swift"; sourceTree = "<group>"; };
 		59E4C231224F60F5494D2B69 /* HomeworkScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/HomeworkScreen.swift"; sourceTree = "<group>"; };
 		424DCB046D2F63A97D0726F2 /* MarksScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/MarksScreen.swift"; sourceTree = "<group>"; };
-		9A00269A3B040948E5EAD526 /* MealsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/MealsScreen.swift"; sourceTree = "<group>"; };
 		6C8C4B313D50043035736AAD /* MoreScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/MoreScreen.swift"; sourceTree = "<group>"; };
-		CB85217E78D788EFBD5809D5 /* MoskvenokScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/MoskvenokScreen.swift"; sourceTree = "<group>"; };
-		7EF0AE7C255D240692A78284 /* PortfolioScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/PortfolioScreen.swift"; sourceTree = "<group>"; };
-		3A0BE65CA464BEE38B9EEBE2 /* RatingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/RatingScreen.swift"; sourceTree = "<group>"; };
 		731E54FD1E114A754F2D5459 /* ScheduleScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/ScheduleScreen.swift"; sourceTree = "<group>"; };
-		A1943A407D50BB7B595B56CC /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/SettingsScreen.swift"; sourceTree = "<group>"; };
-		D7EF50FECB3E231FEC5488B0 /* SoftSkillsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/SoftSkillsScreen.swift"; sourceTree = "<group>"; };
-		042A7A605E693E3BD7A60A05 /* WorkbookScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screens/WorkbookScreen.swift"; sourceTree = "<group>"; };
 		C7560949B2A6290C2C9E0959 /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Storage/SessionManager.swift"; sourceTree = "<group>"; };
 		E11FDF2AAC7F841240B5FD31 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme/Components.swift"; sourceTree = "<group>"; };
 		CA75F4FE125BA949A4918E39 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme/Theme.swift"; sourceTree = "<group>"; };
@@ -81,24 +57,12 @@
 				9F8D2BB35BC98C93EE9084AD /* MeshExpressiveApp.swift */,
 				045388B3F404D86BBDF7B424 /* Models.swift */,
 				6C83BF1AF92C684606EC1A24 /* MeshService.swift */,
-				D9004396738EFA965E2086D6 /* AttendanceScreen.swift */,
 				E27C4DB9805438F17D837E1F /* AuthScreen.swift */,
-				5A707700C926E022BAFE433C /* CirclesScreen.swift */,
-				7980C1BC4C13AE35CE53A36B /* ClassmatesScreen.swift */,
 				A57F006217A49F07FF5BA425 /* DashboardScreen.swift */,
-				952D7B751DC15A156E18ADF0 /* EventsScreen.swift */,
-				D31DC69B9D64F4EAAAFFBA9A /* GiftsScreen.swift */,
 				59E4C231224F60F5494D2B69 /* HomeworkScreen.swift */,
 				424DCB046D2F63A97D0726F2 /* MarksScreen.swift */,
-				9A00269A3B040948E5EAD526 /* MealsScreen.swift */,
 				6C8C4B313D50043035736AAD /* MoreScreen.swift */,
-				CB85217E78D788EFBD5809D5 /* MoskvenokScreen.swift */,
-				7EF0AE7C255D240692A78284 /* PortfolioScreen.swift */,
-				3A0BE65CA464BEE38B9EEBE2 /* RatingScreen.swift */,
 				731E54FD1E114A754F2D5459 /* ScheduleScreen.swift */,
-				A1943A407D50BB7B595B56CC /* SettingsScreen.swift */,
-				D7EF50FECB3E231FEC5488B0 /* SoftSkillsScreen.swift */,
-				042A7A605E693E3BD7A60A05 /* WorkbookScreen.swift */,
 				C7560949B2A6290C2C9E0959 /* SessionManager.swift */,
 				E11FDF2AAC7F841240B5FD31 /* Components.swift */,
 				CA75F4FE125BA949A4918E39 /* Theme.swift */,
@@ -190,24 +154,12 @@
 				7BBDACCE1CBB842047D39600 /* MeshExpressiveApp.swift in Sources */,
 				E581FFD4AD5996D774C455D9 /* Models.swift in Sources */,
 				7BAB99393A3E072BFDDB479E /* MeshService.swift in Sources */,
-				891CFBAB239A034CB04EF9AF /* AttendanceScreen.swift in Sources */,
 				2A6226492048CE3D520D3085 /* AuthScreen.swift in Sources */,
-				4D34F103B904FE0EB94E238C /* CirclesScreen.swift in Sources */,
-				5CC725832BE6438CA6C53653 /* ClassmatesScreen.swift in Sources */,
 				8C20C24EDED3D20C0CCA08A4 /* DashboardScreen.swift in Sources */,
-				DABF086CB5B54C99FA814D15 /* EventsScreen.swift in Sources */,
-				511CF947536C8BBB005512E6 /* GiftsScreen.swift in Sources */,
 				DAA4D13FCD2E6784BB0E6C48 /* HomeworkScreen.swift in Sources */,
 				A6ABB11BF7C52D82F47E2144 /* MarksScreen.swift in Sources */,
-				F82CE8F45223F411BF79BB05 /* MealsScreen.swift in Sources */,
 				6119EE83CFBBF6A86B834516 /* MoreScreen.swift in Sources */,
-				EFDC3077343FD0997D060EBB /* MoskvenokScreen.swift in Sources */,
-				133A10DA3F9C8831DC36A1C8 /* PortfolioScreen.swift in Sources */,
-				25DF483CBF6664C66D80CA31 /* RatingScreen.swift in Sources */,
 				FC80279DC3A90C55E5AFAB41 /* ScheduleScreen.swift in Sources */,
-				8895B32625FA228863D73EE4 /* SettingsScreen.swift in Sources */,
-				296DBA37A8BFEAAFD829A5DC /* SoftSkillsScreen.swift in Sources */,
-				AEF714D3A7A78043C9BAE56A /* WorkbookScreen.swift in Sources */,
 				5F6BC1B070FA0849EF7FEF26 /* SessionManager.swift in Sources */,
 				B3D153275C86C5167269AF1E /* Components.swift in Sources */,
 				39D741B36E1B24FE59A09425 /* Theme.swift in Sources */,
