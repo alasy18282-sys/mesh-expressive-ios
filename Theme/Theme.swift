@@ -28,13 +28,17 @@ struct PixelPalette {
     let surface = Color(hex: 0x1C1C1C)
     // Вторичная поверхность (выделенные дни, фильтры)
     let surfaceVariant = Color(hex: 0x2A2A2A)
-    // Активный стейт / акцент — базовый коричневый-золотистый как на фото
+    // Акцент — золотисто-коричневый как на референсе (Сферум/пиксель)
+    let accent = Color(hex: 0xC49A6C)
+    let accentSoft = Color(hex: 0xE8D5B8)
+    let accentText = Color(hex: 0xFFFFFF)
     let primary = Color(hex: 0xC49A6C)
     let primaryContainer = Color(hex: 0x3A2E20)
     let onPrimary = Color(hex: 0xFFFFFF)
     let onPrimaryContainer = Color(hex: 0xF5E6D3)
 
     // Текст
+    let inkSoft = Color(hex: 0xB0B0B0)
     let onSurface = Color(hex: 0xFFFFFF)
     let onSurfaceVariant = Color(hex: 0xB0B0B0)
     let onSurfaceMuted = Color(hex: 0x707070)
@@ -44,8 +48,15 @@ struct PixelPalette {
     let successContainer = Color(hex: 0x1B5E20)
     let successSoft = Color(hex: 0x2E7D32)
 
+    // Предупреждение / ошибка / декоративные
+    let warning = Color(hex: 0xE8D5B8)
+    let warningSoft = Color(hex: 0x3A2E20)
+    let error = Color(hex: 0xC49A6C)
+    let errorSoft = Color(hex: 0xE8D5B8)
+
     // Границы / разделители
     let outline = Color(hex: 0x333333)
+    let divider = Color(hex: 0x333333)
 
     static let light = PixelPalette()
 }

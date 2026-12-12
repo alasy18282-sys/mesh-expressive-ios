@@ -80,12 +80,16 @@ struct MainTabView: View {
 
     var body: some View {
         Group {
-            switch theme.selectedTab {
-            case .home:         AnyView(DashboardScreen())
-            case .calendar:     AnyView(ScheduleScreen())
-            case .tasks:        AnyView(HomeworkScreen())
-            case .stars:        AnyView(MarksScreen())
-            case .more:         AnyView(MoreScreen())
+            if theme.selectedTab == .home {
+                AnyView(DashboardScreen())
+            } else if theme.selectedTab == .calendar {
+                AnyView(ScheduleScreen())
+            } else if theme.selectedTab == .tasks {
+                AnyView(HomeworkScreen())
+            } else if theme.selectedTab == .stars {
+                AnyView(MarksScreen())
+            } else {
+                AnyView(MoreScreen())
             }
         }
     }
