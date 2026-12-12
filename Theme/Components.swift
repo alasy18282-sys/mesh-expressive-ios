@@ -474,3 +474,231 @@ struct CheckCircle: View {
         .buttonStyle(.plain)
     }
 }
+
+// MARK: - Разделитель
+
+struct DividerLine: View {
+    var body: some View {
+        Rectangle()
+            .fill(Color(hex: 0x333333))
+            .frame(height: 1)
+    }
+}
+
+// MARK: - Аватарка
+
+struct AvatarView: View {
+    let initials: String
+    var size: CGFloat = 44
+
+    var body: some View {
+        Text(initials)
+            .font(.pixel(size * 0.4, .bold))
+            .foregroundColor(Color.white)
+            .frame(width: size, height: size)
+            .background(Color(hex: 0xC49A6C))
+            .clipShape(Circle())
+    }
+}
+
+// MARK: - Строка списка
+
+struct ListRow: View {
+    let icon: String
+    let title: String
+    var subtitle: String? = nil
+    var trailing: String? = nil
+    var tint: Color? = nil
+    var showChevron: Bool = true
+    var action: (() -> Void)? = nil
+
+    var body: some View {
+        Group {
+            if let action = action {
+                Button(action: action) { content }
+                    .buttonStyle(.plain)
+            } else {
+                content
+            }
+        }
+    }
+
+    private var content: some View {
+        let rowTint = tint ?? Color(hex: 0xC49A6C)
+        return HStack(spacing: 14) {
+            Image(systemName: icon)
+                .font(.pixel(17, .semibold))
+                .foregroundColor(rowTint)
+                .frame(width: 42, height: 42)
+                .background(rowTint.opacity(0.12))
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.pixel(15, .semibold))
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.leading)
+                if let subtitle = subtitle {
+                    Text(subtitle)
+                        .font(.pixel(13))
+                        .foregroundColor(Color(hex: 0xB0B0B0))
+                        .lineLimit(1)
+                }
+            }
+            Spacer(minLength: 8)
+            if let trailing = trailing {
+                Text(trailing)
+                    .font(.pixel(13, .semibold))
+                    .foregroundColor(Color(hex: 0xB0B0B0))
+            }
+            if showChevron {
+                Image(systemName: "chevron.right")
+                    .font(.pixel(13, .semibold))
+                    .foregroundColor(Color(hex: 0x766C8B))
+            }
+        }
+        .padding(.vertical, 14)
+        .contentShape(Rectangle())
+    }
+}
+
+// MARK: - Плитка-иконка
+
+struct IconTile: View {
+    let icon: String
+    let tint: Color
+    var size: CGFloat = 44
+
+    var body: some View {
+        Image(systemName: icon)
+            .font(.pixel(size * 0.42, .semibold))
+            .foregroundColor(tint)
+            .frame(width: size, height: size)
+            .background(tint.opacity(0.12))
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
+    }
+}
+
+// MARK: - Бейдж оценки
+
+struct ScoreBadge: View {
+    let value: Int
+    var size: CGFloat = 36
+
+    var body: some View {
+        Text("\(value)")
+            .font(.pixel(size * 0.5, .bold))
+            .foregroundColor(Color(hex: 0xC49A6C))
+            .frame(width: size, height: size)
+            .background(Color(hex: 0xC49A6C).opacity(0.05))
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+    }
+}
+
+// MARK: - Кружочек-таймбейдж
+
+struct CountBadge: View {
+    let text: String
+    var color: Color? = nil
+
+    var body: some View {
+        Text(text)
+            .font(.pixel(12, .bold))
+            .foregroundColor(color ?? Color.white)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(color ?? Color(hex: 0xC49A6C))
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+    }
+}
+
+// MARK: - Пустое состояние
+
+struct EmptyStateView: View {
+    let icon: String
+    let title: String
+    let message: String
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Image(systemName: icon)
+                .font(.pixel(48))
+                .foregroundColor(Color(hex: 0x766C8B))
+            Text(title)
+                .font(.pixel(18, .semibold))
+                .foregroundColor(.white)
+            Text(message)
+                .font(.pixel(15))
+                .foregroundColor(Color(hex: 0xB0B0B0))
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 40)
+        .padding(.horizontal, 24)
+        .background(Color(hex: 0xF3F3F4))
+        .overlay(
+            RoundedRectangle(cornerRadius: 0, style: .continuous)
+                .stroke(Color(hex: 0x333333), lineWidth: 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 0, style: .continuous))
+    }
+}
+
+// MARK: - Переключатель
+
+struct ToggleRow: View {
+    let icon: String
+    let title: String
+    var subtitle: String? = nil
+    @Binding var isOn: Bool
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: icon)
+                .font(.pixel(17, .semibold))
+                .foregroundColor(Color(hex: 0xC49A6C))
+                .frame(width: 42, height: 42)
+                .background(Color(hex: 0xC49A6C).opacity(0.12))
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.pixel(15, .semibold))
+                    .foregroundColor(.white)
+                if let subtitle = subtitle {
+                    Text(subtitle)
+                        .font(.pixel(13))
+                        .foregroundColor(Color(hex: 0xB0B0B0))
+                }
+            }
+            Spacer()
+            Toggle("", isOn: $isOn)
+                .labelsHidden()
+                .toggleStyle(SwitchToggleStyle(tint: Color(hex: 0xC49A6C)))
+        }
+        .padding(.vertical, 12)
+    }
+}
+
+// MARK: - Круглая иконк-кнопка
+
+struct IconCircleButton: View {
+    let icon: String
+    var tint: Color? = nil
+    var size: CGFloat = 44
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.pixel(size * 0.42, .semibold))
+                .foregroundColor(tint ?? Color(hex: 0xB0B0B0))
+                .frame(width: size, height: size)
+                .background(Color.white.opacity(0.6))
+                .clipShape(Circle())
+                .overlay(
+                    Circle()
+                        .stroke(Color.white.opacity(0.5), lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
+    }
+}
