@@ -79,7 +79,7 @@ final class AppTheme: ObservableObject {
     var outline: Color { l.outline }
 
     // Координатор выбранной вкладки нижней навигации
-    @Published var selectedTab: BottomTab = .dashboard
+    @Published var selectedTab: BottomTab = .home
 
     // Цвет оценки (зелёный как на фото, остальные — приглушённые)
     func scoreColor(_ value: Int) -> Color {
